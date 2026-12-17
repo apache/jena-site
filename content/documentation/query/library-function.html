@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link href="/css/bootstrap.min.css" rel="stylesheet" media="screen">
-    <link href="/css/bootstrap-icons.css" rel="stylesheet" media="screen"><link rel="stylesheet" type="text/css" href="https://jena.apache.org/sass/jena.706069210dcfe12aa0b14ab37ffa1aeb1df2a8825a259a05879553ec1a2dbb05.css" integrity="sha256-cGBpIQ3P4SqgsUqzf/oa6x3yqIJaJZoFh5VT7BotuwU=">
+    <link href="/css/bootstrap-icons.css" rel="stylesheet" media="screen"><link rel="stylesheet" type="text/css" href="https://jena.apache.org/sass/jena.2e9256ae8a47f01e6fe3302389a76b16365a1068c8f7904b39356531928b356a.css" integrity="sha256-LpJWropH8B5v4zAjiadrFjZaEGjI95BLOTVlMZKLNWo=">
     <link rel="shortcut icon" href="/images/favicon.ico" />
     
 </head>
@@ -203,19 +203,19 @@ queries can be used on domain-specific data. SPARQL defines a
 function by URI (or prefixed name) in FILTER expressions. ARQ
 provides a function library and supports application-provided
 functions. Functions and property functions can be
-<a href="extension.html">registered or dynamically loaded</a>.</p>
+<a href="/documentation/query/extension.html">registered or dynamically loaded</a>.</p>
 <p>Applications can also
-<a href="writing_functions.html">provide their own functions</a>.</p>
+<a href="/documentation/query/writing_functions.html">provide their own functions</a>.</p>
 <p>ARQ also provides an implementation the
 <a href="http://www.dotnetrdf.org/leviathan">Leviathan Function Library</a>.</p>
 <h3 id="xqueryxpath-functions-and-operators-supported">XQuery/XPath Functions and Operators supported</h3>
 <p>ARQ supports the scalar functions and operators from
 &ldquo;<a href="https://www.w3.org/TR/xpath-functions-3/">XQuery 1.0 and XPath 2.0 Functions and Operators v3.1</a>&rdquo;.</p>
 <p>Functions in involving sequences are not supported.</p>
-<p>See <a href="xsd-support.html">XSD Support</a> for details of datatypes and functions
+<p>See <a href="/documentation/query/xsd-support.html">XSD Support</a> for details of datatypes and functions
 currently supported.  To check the exact current registrations, see
 <tt><a href="https://github.com/apache/jena/blob/main/jena-arq/src/main/java/org/apache/jena/sparql/function/StandardFunctions.java">function/StandardFunctions.java</a></tt>.</p>
-<p>See also the <a href="library-propfunc.html">property functions</a> library
+<p>See also the <a href="/documentation/query/library-propfunc.html">property functions</a> library
 page.</p>
 <h3 id="function-library">Function Library</h3>
 <p>The prefix <code>afn</code> is <code>&lt;http://jena.apache.org/ARQ/function#&gt;</code>.
@@ -241,68 +241,68 @@ XQuery function and are to be preferred. These ARQ-specific versions remain
 for compatibility.</p>
 <p><strong>RDF Graph Functions</strong></p>
 <table>
-  <thead>
-      <tr>
-          <th>Function name</th>
-          <th>Description</th>
-          <th>Alternative</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><code>afn:bnode(?x)</code></td>
-          <td>Return the blank node label if ?x is a blank node.</td>
-          <td><code>STR(?x)</code></td>
-      </tr>
-      <tr>
-          <td><code>afn:localname(?x)</code></td>
-          <td>The local name of ?x</td>
-          <td><code>REPLACE(STR(?x), &quot;^(.*)(/|#)([^#/]*)$&quot;, &quot;$3&quot;)</code></td>
-      </tr>
-      <tr>
-          <td><code>afn:namespace(?x)</code></td>
-          <td>The namespace of ?x</td>
-          <td><code>REPLACE(STR(?x), &quot;^(.*)(/|#)([^#/]*)$&quot;, &quot;$1&quot;)</code></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Function name</th>
+					<th>Description</th>
+					<th>Alternative</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>afn:bnode(?x)</code></td>
+					<td>Return the blank node label if ?x is a blank node.</td>
+					<td><code>STR(?x)</code></td>
+			</tr>
+			<tr>
+					<td><code>afn:localname(?x)</code></td>
+					<td>The local name of ?x</td>
+					<td><code>REPLACE(STR(?x), &quot;^(.*)(/|#)([^#/]*)$&quot;, &quot;$3&quot;)</code></td>
+			</tr>
+			<tr>
+					<td><code>afn:namespace(?x)</code></td>
+					<td>The namespace of ?x</td>
+					<td><code>REPLACE(STR(?x), &quot;^(.*)(/|#)([^#/]*)$&quot;, &quot;$1&quot;)</code></td>
+			</tr>
+	</tbody>
 </table>
 <p>The prefix and local name of a IRI is based on splitting the IRI, not on any prefixes in the query or dataset.</p>
 <p><strong>String Functions</strong></p>
 <table>
-  <thead>
-      <tr>
-          <th>Function name</th>
-          <th>Description</th>
-          <th>Alternative</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><code>afn:sprintf(format, v1, v2, ...)</code></td>
-          <td>Make a string from the format string and the RDF terms.</td>
-          <td></td>
-      </tr>
-      <tr>
-          <td><code>afn:substr(string, startIndex [,endIndex])</code></td>
-          <td>Substring, Java style using <em><code>startIndex</code></em> and <em><code>endIndex</code></em>.</td>
-          <td></td>
-      </tr>
-      <tr>
-          <td><code>afn:substring</code></td>
-          <td>Synonym for afn:substr</td>
-          <td></td>
-      </tr>
-      <tr>
-          <td><code>afn:strjoin(sep, string ...)</code></td>
-          <td>Concatenate string together, with a separator.</td>
-          <td></td>
-      </tr>
-      <tr>
-          <td><code>afn:sha1sum(resource)</code></td>
-          <td>Calculate the SHA1 checksum of a literal or URI</td>
-          <td><code>SHA1(STR(resource))</code></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Function name</th>
+					<th>Description</th>
+					<th>Alternative</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>afn:sprintf(format, v1, v2, ...)</code></td>
+					<td>Make a string from the format string and the RDF terms.</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>afn:substr(string, startIndex [,endIndex])</code></td>
+					<td>Substring, Java style using <em><code>startIndex</code></em> and <em><code>endIndex</code></em>.</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>afn:substring</code></td>
+					<td>Synonym for afn:substr</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>afn:strjoin(sep, string ...)</code></td>
+					<td>Concatenate string together, with a separator.</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><code>afn:sha1sum(resource)</code></td>
+					<td>Calculate the SHA1 checksum of a literal or URI</td>
+					<td><code>SHA1(STR(resource))</code></td>
+			</tr>
+	</tbody>
 </table>
 <p>Notes:</p>
 <ol>
@@ -317,62 +317,62 @@ character after the substring.</li>
 </ol>
 <p><strong>Mathematical Functions</strong></p>
 <table>
-  <thead>
-      <tr>
-          <th>Function name</th>
-          <th>Description</th>
-          <th>Alternative</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><code>afn:min(num1, num2)</code></td>
-          <td>Return the minimum of two numbers</td>
-          <td><code>fn:min</code></td>
-      </tr>
-      <tr>
-          <td><code>afn:max(num1, num2)</code></td>
-          <td>Return the maximum of two numbers</td>
-          <td><code>fn:max</code></td>
-      </tr>
-      <tr>
-          <td><code>afn:pi()</code></td>
-          <td>The value of pi, as an XSD double</td>
-          <td><code>math:pi()</code></td>
-      </tr>
-      <tr>
-          <td><code>afn:e()</code></td>
-          <td>The value of e, as an XSD double</td>
-          <td><code>math:exp(1)</code></td>
-      </tr>
-      <tr>
-          <td><code>afn:sqrt(num)</code></td>
-          <td>The square root of num</td>
-          <td><code>math:sqrt</code></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Function name</th>
+					<th>Description</th>
+					<th>Alternative</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>afn:min(num1, num2)</code></td>
+					<td>Return the minimum of two numbers</td>
+					<td><code>fn:min</code></td>
+			</tr>
+			<tr>
+					<td><code>afn:max(num1, num2)</code></td>
+					<td>Return the maximum of two numbers</td>
+					<td><code>fn:max</code></td>
+			</tr>
+			<tr>
+					<td><code>afn:pi()</code></td>
+					<td>The value of pi, as an XSD double</td>
+					<td><code>math:pi()</code></td>
+			</tr>
+			<tr>
+					<td><code>afn:e()</code></td>
+					<td>The value of e, as an XSD double</td>
+					<td><code>math:exp(1)</code></td>
+			</tr>
+			<tr>
+					<td><code>afn:sqrt(num)</code></td>
+					<td>The square root of num</td>
+					<td><code>math:sqrt</code></td>
+			</tr>
+	</tbody>
 </table>
 <p><strong>Miscellaneous Functions</strong></p>
 <table>
-  <thead>
-      <tr>
-          <th>Function name</th>
-          <th>Description</th>
-          <th>Alternative</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><code>afn:now()</code></td>
-          <td>Current time. Actually, the time the query started.</td>
-          <td><code>NOW()</code></td>
-      </tr>
-      <tr>
-          <td><code>afn:sha1sum(resource)</code></td>
-          <td>Calculate the SHA1 checksum</td>
-          <td><code>SHASUM</code></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Function name</th>
+					<th>Description</th>
+					<th>Alternative</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>afn:now()</code></td>
+					<td>Current time. Actually, the time the query started.</td>
+					<td><code>NOW()</code></td>
+			</tr>
+			<tr>
+					<td><code>afn:sha1sum(resource)</code></td>
+					<td>Calculate the SHA1 checksum</td>
+					<td><code>SHASUM</code></td>
+			</tr>
+	</tbody>
 </table>
 
   </article>

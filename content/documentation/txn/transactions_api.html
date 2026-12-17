@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link href="/css/bootstrap.min.css" rel="stylesheet" media="screen">
-    <link href="/css/bootstrap-icons.css" rel="stylesheet" media="screen"><link rel="stylesheet" type="text/css" href="https://jena.apache.org/sass/jena.706069210dcfe12aa0b14ab37ffa1aeb1df2a8825a259a05879553ec1a2dbb05.css" integrity="sha256-cGBpIQ3P4SqgsUqzf/oa6x3yqIJaJZoFh5VT7BotuwU=">
+    <link href="/css/bootstrap-icons.css" rel="stylesheet" media="screen"><link rel="stylesheet" type="text/css" href="https://jena.apache.org/sass/jena.2e9256ae8a47f01e6fe3302389a76b16365a1068c8f7904b39356531928b356a.css" integrity="sha256-LpJWropH8B5v4zAjiadrFjZaEGjI95BLOTVlMZKLNWo=">
     <link rel="shortcut icon" href="/images/favicon.ico" />
     
 </head>
@@ -199,33 +199,33 @@
   </aside>
   <article class="flex-column me-lg-4">
     <ul>
-<li><a href="#api-for-transactions">API for Transactions</a>
+<li><a href="/documentation/txn/transactions_api.html#api-for-transactions">API for Transactions</a>
 <ul>
-<li><a href="#read-transactions">Read transactions</a></li>
-<li><a href="#write-transactions">Write transactions</a></li>
-<li><a href="#types-modes-promotion">Transaction promotion</a></li>
+<li><a href="/documentation/txn/transactions_api.html#read-transactions">Read transactions</a></li>
+<li><a href="/documentation/txn/transactions_api.html#write-transactions">Write transactions</a></li>
+<li><a href="/documentation/txn/transactions_api.html#types-modes-promotion">Transaction promotion</a></li>
 </ul>
 </li>
-<li><a href="txn.html">Txn</a> - A higher level API to transactions</li>
+<li><a href="/documentation/txn/txn.html">Txn</a> - A higher level API to transactions</li>
 </ul>
 <h2 id="api-for-transactions">API for Transactions</h2>
 <p>This page describes the basic transaction API in Jena (3.1.0 and later).</p>
-<p>There is also a <a href="txn.html">higher-level API</a> useful in many situations
+<p>There is also a <a href="/documentation/txn/txn.html">higher-level API</a> useful in many situations
 but sometimes it is necessary to use the basic transaction API described here.</p>
 <h3 id="read-transactions">Read transactions</h3>
 <p>These are used for SPARQL queries and code using the Jena API
 actions that do not change the data.  The general pattern is:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span>dataset.<span style="color:#b44">begin</span>(ReadWrite.<span style="color:#b44">READ</span>)<span style="color:#bbb"> </span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span><span style="color:#a2f;font-weight:bold">try</span><span style="color:#bbb"> </span>{<span style="color:#bbb">
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span>dataset.<span style="color:#b44">begin</span>(ReadWrite.<span style="color:#b44">READ</span>)<span style="color:#bbb"> </span>;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#a2f;font-weight:bold">try</span><span style="color:#bbb"> </span>{<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>...<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span>}<span style="color:#bbb"> </span><span style="color:#a2f;font-weight:bold">finally</span><span style="color:#bbb"> </span>{<span style="color:#bbb"> </span>dataset.<span style="color:#b44">end</span>()<span style="color:#bbb"> </span>;<span style="color:#bbb"> </span>}<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>}<span style="color:#bbb"> </span><span style="color:#a2f;font-weight:bold">finally</span><span style="color:#bbb"> </span>{<span style="color:#bbb"> </span>dataset.<span style="color:#b44">end</span>()<span style="color:#bbb"> </span>;<span style="color:#bbb"> </span>}<span style="color:#bbb">
 </span></span></span></code></pre></div><p>The <code>dataset.end()</code> declares the end of the read transaction.  Applications may also call
 <code>dataset.commit()</code> or <code>dataset.abort()</code> which all have the same effect for a read transaction.</p>
 <p>This example has two queries - no updates between or during the queries will be seen by
 this code even if another thread commits changes in the lifetime of this transaction.</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span>Dataset<span style="color:#bbb"> </span>dataset<span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span>...<span style="color:#bbb"> </span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span>dataset.<span style="color:#b44">begin</span>(ReadWrite.<span style="color:#b44">READ</span>)<span style="color:#bbb"> </span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span><span style="color:#a2f;font-weight:bold">try</span><span style="color:#bbb"> </span>{<span style="color:#bbb">
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span>Dataset<span style="color:#bbb"> </span>dataset<span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span>...<span style="color:#bbb"> </span>;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>dataset.<span style="color:#b44">begin</span>(ReadWrite.<span style="color:#b44">READ</span>)<span style="color:#bbb"> </span>;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#a2f;font-weight:bold">try</span><span style="color:#bbb"> </span>{<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>String<span style="color:#bbb"> </span>qs1<span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span><span style="color:#b44">&#34;SELECT * {?s ?p ?o} LIMIT 10&#34;</span><span style="color:#bbb"> </span>;<span style="color:#bbb">        
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#a2f;font-weight:bold">try</span>(QueryExecution<span style="color:#bbb"> </span>qExec<span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span>QueryExecution.<span style="color:#b44">create</span>(qs1,<span style="color:#bbb"> </span>dataset))<span style="color:#bbb"> </span>{<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span>ResultSet<span style="color:#bbb"> </span>rs<span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span>qExec.<span style="color:#b44">execSelect</span>()<span style="color:#bbb"> </span>;<span style="color:#bbb">
@@ -237,28 +237,28 @@ this code even if another thread commits changes in the lifetime of this transac
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span>rs<span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span>qExec.<span style="color:#b44">execSelect</span>()<span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span>ResultSetFormatter.<span style="color:#b44">out</span>(rs)<span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>}<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span>}<span style="color:#bbb"> </span><span style="color:#a2f;font-weight:bold">finally</span><span style="color:#bbb"> </span>{<span style="color:#bbb"> </span>dataset.<span style="color:#b44">end</span>()<span style="color:#bbb"> </span>;<span style="color:#bbb"> </span>}<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>}<span style="color:#bbb"> </span><span style="color:#a2f;font-weight:bold">finally</span><span style="color:#bbb"> </span>{<span style="color:#bbb"> </span>dataset.<span style="color:#b44">end</span>()<span style="color:#bbb"> </span>;<span style="color:#bbb"> </span>}<span style="color:#bbb">
 </span></span></span></code></pre></div><h3 id="write-transactions">Write transactions</h3>
 <p>These are used for SPARQL queries, SPARQL updates and any Jena API
 actions that modify the data.  Beware that large <code>model.read</code>
 operations to change a dataset may consume large amounts of temporary space.</p>
 <p>The general pattern is:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span>dataset.<span style="color:#b44">begin</span>(ReadWrite.<span style="color:#b44">WRITE</span>)<span style="color:#bbb"> </span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span><span style="color:#a2f;font-weight:bold">try</span><span style="color:#bbb"> </span>{<span style="color:#bbb">
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span>dataset.<span style="color:#b44">begin</span>(ReadWrite.<span style="color:#b44">WRITE</span>)<span style="color:#bbb"> </span>;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#a2f;font-weight:bold">try</span><span style="color:#bbb"> </span>{<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>...<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>dataset.<span style="color:#b44">commit</span>()<span style="color:#bbb"> </span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span>}<span style="color:#bbb"> </span><span style="color:#a2f;font-weight:bold">finally</span><span style="color:#bbb"> </span>{<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>}<span style="color:#bbb"> </span><span style="color:#a2f;font-weight:bold">finally</span><span style="color:#bbb"> </span>{<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>dataset.<span style="color:#b44">end</span>()<span style="color:#bbb"> </span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span>}<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>}<span style="color:#bbb">
 </span></span></span></code></pre></div><p>The  <code>dataset.end()</code> will abort the transaction is there was no call to
 <code>dataset.commit()</code> or <code>dataset.abort()</code> inside the write transaction.</p>
 <p>Once <code>dataset.commit()</code> or <code>dataset.abort()</code> is called, the application
 needs to start a new transaction to perform further operations on the
 dataset.</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span>Dataset<span style="color:#bbb"> </span>dataset<span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span>...<span style="color:#bbb"> </span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span>dataset.<span style="color:#b44">begin</span>(TxnType.<span style="color:#b44">WRITE</span>)<span style="color:#bbb"> </span>;<span style="color:#bbb">
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span>Dataset<span style="color:#bbb"> </span>dataset<span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span>...<span style="color:#bbb"> </span>;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>dataset.<span style="color:#b44">begin</span>(TxnType.<span style="color:#b44">WRITE</span>)<span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span><span style="color:#a2f;font-weight:bold">try</span><span style="color:#bbb"> </span>{<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#a2f;font-weight:bold">try</span><span style="color:#bbb"> </span>{<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>Model<span style="color:#bbb"> </span>model<span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span>dataset.<span style="color:#b44">getDefaultModel</span>()<span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#080;font-style:italic">// API calls to a model in the dataset</span><span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">
@@ -285,9 +285,9 @@ dataset.</p>
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#080;font-style:italic">// Finally, commit the transaction.</span><span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>dataset.<span style="color:#b44">commit</span>()<span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#080;font-style:italic">// Or call .abort()</span><span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span>}<span style="color:#bbb"> </span><span style="color:#a2f;font-weight:bold">finally</span><span style="color:#bbb"> </span>{<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>}<span style="color:#bbb"> </span><span style="color:#a2f;font-weight:bold">finally</span><span style="color:#bbb"> </span>{<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>dataset.<span style="color:#b44">end</span>()<span style="color:#bbb"> </span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span>}<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>}<span style="color:#bbb">
 </span></span></span></code></pre></div><h2 id="types-modes-promotion">Transaction Types, Modes and Promotion.</h2>
 <p>Transaction have a type (enum <code>TxnType</code>) and a mode (enum <code>ReadWrite</code>).
 <code>TxnType.READ</code> and <code>TxnType.Write</code> start the transaction in
@@ -313,33 +313,33 @@ A dataset object can be used by different threads, with independent transactions
 <p>The usual idiom within multi-threaded applications is to have
 one dataset, and so there is one transaction per thread.</p>
 <p>Either:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#080;font-style:italic">// Create a dataset and keep it globally.</span><span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span><span style="color:#a2f;font-weight:bold">static</span><span style="color:#bbb"> </span>Dataset<span style="color:#bbb"> </span>dataset<span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span>TDBFactory.<span style="color:#b44">createDataset</span>(location)<span style="color:#bbb"> </span>;<span style="color:#bbb">
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#080;font-style:italic">// Create a dataset and keep it globally.</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#a2f;font-weight:bold">static</span><span style="color:#bbb"> </span>Dataset<span style="color:#bbb"> </span>dataset<span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span>TDBFactory.<span style="color:#b44">createDataset</span>(location)<span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span></code></pre></div><p>Thread 1:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span>dataset.<span style="color:#b44">begin</span>(TxnType.<span style="color:#b44">WRITE</span>)<span style="color:#bbb"> </span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span><span style="color:#a2f;font-weight:bold">try</span><span style="color:#bbb"> </span>{<span style="color:#bbb">
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span>dataset.<span style="color:#b44">begin</span>(TxnType.<span style="color:#b44">WRITE</span>)<span style="color:#bbb"> </span>;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#a2f;font-weight:bold">try</span><span style="color:#bbb"> </span>{<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>...<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>dataset.<span style="color:#b44">commit</span>()<span style="color:#bbb"> </span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span>}<span style="color:#bbb"> </span><span style="color:#a2f;font-weight:bold">finally</span><span style="color:#bbb"> </span>{<span style="color:#bbb"> </span>dataset.<span style="color:#b44">end</span>()<span style="color:#bbb"> </span>;<span style="color:#bbb"> </span>}<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>}<span style="color:#bbb"> </span><span style="color:#a2f;font-weight:bold">finally</span><span style="color:#bbb"> </span>{<span style="color:#bbb"> </span>dataset.<span style="color:#b44">end</span>()<span style="color:#bbb"> </span>;<span style="color:#bbb"> </span>}<span style="color:#bbb">
 </span></span></span></code></pre></div><p>Thread 2:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span>dataset.<span style="color:#b44">begin</span>(TxnType.<span style="color:#b44">READ</span>)<span style="color:#bbb"> </span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span><span style="color:#a2f;font-weight:bold">try</span><span style="color:#bbb"> </span>{<span style="color:#bbb">
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span>dataset.<span style="color:#b44">begin</span>(TxnType.<span style="color:#b44">READ</span>)<span style="color:#bbb"> </span>;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#a2f;font-weight:bold">try</span><span style="color:#bbb"> </span>{<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>...<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span>}<span style="color:#bbb"> </span><span style="color:#a2f;font-weight:bold">finally</span><span style="color:#bbb"> </span>{<span style="color:#bbb"> </span>dataset.<span style="color:#b44">end</span>()<span style="color:#bbb"> </span>;<span style="color:#bbb"> </span>}<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>}<span style="color:#bbb"> </span><span style="color:#a2f;font-weight:bold">finally</span><span style="color:#bbb"> </span>{<span style="color:#bbb"> </span>dataset.<span style="color:#b44">end</span>()<span style="color:#bbb"> </span>;<span style="color:#bbb"> </span>}<span style="color:#bbb">
 </span></span></span></code></pre></div><p>It is possible (in TDB) to create different dataset objects to the same location.</p>
 <p>Thread 1:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span>Dataset<span style="color:#bbb"> </span>dataset<span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span>TDBFactory.<span style="color:#b44">createDataset</span>(location)<span style="color:#bbb"> </span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span>dataset.<span style="color:#b44">begin</span>(TxnType.<span style="color:#b44">WRITE</span>)<span style="color:#bbb"> </span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span><span style="color:#a2f;font-weight:bold">try</span><span style="color:#bbb"> </span>{<span style="color:#bbb">
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span>Dataset<span style="color:#bbb"> </span>dataset<span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span>TDBFactory.<span style="color:#b44">createDataset</span>(location)<span style="color:#bbb"> </span>;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>dataset.<span style="color:#b44">begin</span>(TxnType.<span style="color:#b44">WRITE</span>)<span style="color:#bbb"> </span>;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#a2f;font-weight:bold">try</span><span style="color:#bbb"> </span>{<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>...<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>dataset.<span style="color:#b44">commit</span>()<span style="color:#bbb"> </span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span>}<span style="color:#bbb"> </span><span style="color:#a2f;font-weight:bold">finally</span><span style="color:#bbb"> </span>{<span style="color:#bbb"> </span>dataset.<span style="color:#b44">end</span>()<span style="color:#bbb"> </span>;<span style="color:#bbb"> </span>}<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>}<span style="color:#bbb"> </span><span style="color:#a2f;font-weight:bold">finally</span><span style="color:#bbb"> </span>{<span style="color:#bbb"> </span>dataset.<span style="color:#b44">end</span>()<span style="color:#bbb"> </span>;<span style="color:#bbb"> </span>}<span style="color:#bbb">
 </span></span></span></code></pre></div><p>Thread 2:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span>Dataset<span style="color:#bbb"> </span>dataset<span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span>TDBFactory.<span style="color:#b44">createDataset</span>(location)<span style="color:#bbb"> </span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span>dataset.<span style="color:#b44">begin</span>(TxnType.<span style="color:#b44">READ</span>)<span style="color:#bbb"> </span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span><span style="color:#a2f;font-weight:bold">try</span><span style="color:#bbb"> </span>{<span style="color:#bbb">
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span>Dataset<span style="color:#bbb"> </span>dataset<span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span>TDBFactory.<span style="color:#b44">createDataset</span>(location)<span style="color:#bbb"> </span>;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>dataset.<span style="color:#b44">begin</span>(TxnType.<span style="color:#b44">READ</span>)<span style="color:#bbb"> </span>;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#a2f;font-weight:bold">try</span><span style="color:#bbb"> </span>{<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>...<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span>}<span style="color:#bbb"> </span><span style="color:#a2f;font-weight:bold">finally</span><span style="color:#bbb"> </span>{<span style="color:#bbb"> </span>dataset.<span style="color:#b44">end</span>()<span style="color:#bbb"> </span>;<span style="color:#bbb"> </span>}<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>}<span style="color:#bbb"> </span><span style="color:#a2f;font-weight:bold">finally</span><span style="color:#bbb"> </span>{<span style="color:#bbb"> </span>dataset.<span style="color:#b44">end</span>()<span style="color:#bbb"> </span>;<span style="color:#bbb"> </span>}<span style="color:#bbb">
 </span></span></span></code></pre></div><p>Each thread has a separate <code>dataset</code> object; these safely share the
 same storage and have independent transactions.</p>
 <h2 id="multi-jvm">Multi JVM</h2>

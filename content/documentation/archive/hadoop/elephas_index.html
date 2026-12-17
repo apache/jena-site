@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link href="/css/bootstrap.min.css" rel="stylesheet" media="screen">
-    <link href="/css/bootstrap-icons.css" rel="stylesheet" media="screen"><link rel="stylesheet" type="text/css" href="https://jena.apache.org/sass/jena.706069210dcfe12aa0b14ab37ffa1aeb1df2a8825a259a05879553ec1a2dbb05.css" integrity="sha256-cGBpIQ3P4SqgsUqzf/oa6x3yqIJaJZoFh5VT7BotuwU=">
+    <link href="/css/bootstrap-icons.css" rel="stylesheet" media="screen"><link rel="stylesheet" type="text/css" href="https://jena.apache.org/sass/jena.2e9256ae8a47f01e6fe3302389a76b16365a1068c8f7904b39356531928b356a.css" integrity="sha256-LpJWropH8B5v4zAjiadrFjZaEGjI95BLOTVlMZKLNWo=">
     <link rel="shortcut icon" href="/images/favicon.ico" />
     
 </head>
@@ -212,39 +212,39 @@ underlying plumbing.</p>
 <p>Please see the <a href="../../help_and_support/bugs_and_suggestions.html">How to Report a Bug</a> page for how to report any bugs you may encounter.</p>
 <h2 id="documentation">Documentation</h2>
 <ul>
-<li><a href="#overview">Overview</a></li>
-<li><a href="#getting-started">Getting Started</a></li>
+<li><a href="/documentation/archive/hadoop/elephas_index.html#overview">Overview</a></li>
+<li><a href="/documentation/archive/hadoop/elephas_index.html#getting-started">Getting Started</a></li>
 <li>APIs
 <ul>
-<li><a href="common.html">Common</a></li>
-<li><a href="io.html">IO</a></li>
-<li><a href="mapred.html">Map/Reduce</a></li>
+<li><a href="/documentation/archive/hadoop/common.html">Common</a></li>
+<li><a href="/documentation/archive/hadoop/io.html">IO</a></li>
+<li><a href="/documentation/archive/hadoop/mapred.html">Map/Reduce</a></li>
 <li><a href="../javadoc/elephas/">Javadoc</a></li>
 </ul>
 </li>
 <li>Examples
 <ul>
-<li><a href="demo.html">RDF Stats Demo</a></li>
+<li><a href="/documentation/archive/hadoop/demo.html">RDF Stats Demo</a></li>
 </ul>
 </li>
-<li><a href="artifacts.html">Maven Artifacts</a></li>
+<li><a href="/documentation/archive/hadoop/artifacts.html">Maven Artifacts</a></li>
 </ul>
 <h2 id="overview">Overview</h2>
-<p>Apache Jena Elephas is published as a set of Maven module via its <a href="artifacts.html">maven artifacts</a>.  The source for these libraries
+<p>Apache Jena Elephas is published as a set of Maven module via its <a href="/documentation/archive/hadoop/artifacts.html">maven artifacts</a>.  The source for these libraries
 may be <a href="/download/index.cgi">downloaded</a> as part of the source distribution.  These modules are built against the Hadoop 2.x. APIs and no
 backwards compatibility for 1.x is provided.</p>
 <p>The core aim of these libraries it to provide the basic building blocks that allow users to start writing Hadoop applications that
 work with RDF.  They are mostly fairly low level components but they are designed to be used as building blocks to help users and developers
 focus on actual application logic rather than on the low level plumbing.</p>
 <p>Firstly at the lowest level they provide <code>Writable</code> implementations that allow the basic RDF primitives - nodes, triples and quads -
-to be represented and exchanged within Hadoop applications, this support is provided by the <a href="common.html">Common</a> library.</p>
+to be represented and exchanged within Hadoop applications, this support is provided by the <a href="/documentation/archive/hadoop/common.html">Common</a> library.</p>
 <p>Secondly they provide support for all the RDF serialisations which Jena supports as both input and output formats subject to the specific
-limitations of those serialisations.  This support is provided by the <a href="io.html">IO</a> library in the form of standard <code>InputFormat</code> and
+limitations of those serialisations.  This support is provided by the <a href="/documentation/archive/hadoop/io.html">IO</a> library in the form of standard <code>InputFormat</code> and
 <code>OutputFormat</code> implementations.</p>
-<p>There are also a set of basic <code>Mapper</code> and <code>Reducer</code> implementations provided by the <a href="mapred.html">Map/Reduce</a> library which contains code
+<p>There are also a set of basic <code>Mapper</code> and <code>Reducer</code> implementations provided by the <a href="/documentation/archive/hadoop/mapred.html">Map/Reduce</a> library which contains code
 that enables various common Hadoop tasks such as counting, filtering, splitting and grouping to be carried out on RDF data.  Typically these
 will be used as a starting point to build more complex RDF processing applications.</p>
-<p>Finally there is a <a href="demo.html">RDF Stats Demo</a> which is a runnable Hadoop job JAR file that demonstrates using these libraries to calculate
+<p>Finally there is a <a href="/documentation/archive/hadoop/demo.html">RDF Stats Demo</a> which is a runnable Hadoop job JAR file that demonstrates using these libraries to calculate
 a number of basic statistics over arbitrary RDF data.</p>
 <h2 id="getting-started">Getting Started</h2>
 <p>To get started you will need to add the relevant dependencies to your project, the exact dependencies necessary will depend
@@ -341,7 +341,7 @@ public class NodeCountReducer extends Reducer&lt;NodeWritable, LongWritable, Nod
     }
 }
 </code></pre>
-<p>Finally we then need to define an actual Hadoop job we can submit to run this.  Here we take advantage of the <a href="io.html">IO</a> library to provide
+<p>Finally we then need to define an actual Hadoop job we can submit to run this.  Here we take advantage of the <a href="/documentation/archive/hadoop/io.html">IO</a> library to provide
 us with support for our desired RDF input format:</p>
 <pre><code>package org.apache.jena.hadoop.rdf.stats;
 
@@ -396,14 +396,14 @@ public class RdfMapReduceExample {
     }
 }
 </code></pre>
-<p>So this really is no different from configuring any other Hadoop job, we simply have to point to the relevant input and output formats and provide our mapper and reducer.  Note that here we use the <code>TriplesInputFormat</code> which can handle RDF in any Jena supported format, if you know your RDF is in a specific format it is usually more efficient to use a more specific input format.  Please see the <a href="io.html">IO</a> page for more detail on the available input formats and the differences between them.</p>
-<p>We recommend that you next take a look at our <a href="demo.html">RDF Stats Demo</a> which shows how to do some more complex computations by chaining multiple jobs together.</p>
+<p>So this really is no different from configuring any other Hadoop job, we simply have to point to the relevant input and output formats and provide our mapper and reducer.  Note that here we use the <code>TriplesInputFormat</code> which can handle RDF in any Jena supported format, if you know your RDF is in a specific format it is usually more efficient to use a more specific input format.  Please see the <a href="/documentation/archive/hadoop/io.html">IO</a> page for more detail on the available input formats and the differences between them.</p>
+<p>We recommend that you next take a look at our <a href="/documentation/archive/hadoop/demo.html">RDF Stats Demo</a> which shows how to do some more complex computations by chaining multiple jobs together.</p>
 <h2 id="apis">APIs</h2>
 <p>There are three main libraries each with their own API:</p>
 <ul>
-<li><a href="common.html">Common</a> - this provides the basic data model for representing RDF data within Hadoop</li>
-<li><a href="io.html">IO</a> - this provides support for reading and writing RDF</li>
-<li><a href="mapred.html">Map/Reduce</a> - this provides support for writing Map/Reduce jobs that work with RDF</li>
+<li><a href="/documentation/archive/hadoop/common.html">Common</a> - this provides the basic data model for representing RDF data within Hadoop</li>
+<li><a href="/documentation/archive/hadoop/io.html">IO</a> - this provides support for reading and writing RDF</li>
+<li><a href="/documentation/archive/hadoop/mapred.html">Map/Reduce</a> - this provides support for writing Map/Reduce jobs that work with RDF</li>
 </ul>
 
   </article>

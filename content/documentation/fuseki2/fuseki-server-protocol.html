@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link href="/css/bootstrap.min.css" rel="stylesheet" media="screen">
-    <link href="/css/bootstrap-icons.css" rel="stylesheet" media="screen"><link rel="stylesheet" type="text/css" href="https://jena.apache.org/sass/jena.706069210dcfe12aa0b14ab37ffa1aeb1df2a8825a259a05879553ec1a2dbb05.css" integrity="sha256-cGBpIQ3P4SqgsUqzf/oa6x3yqIJaJZoFh5VT7BotuwU=">
+    <link href="/css/bootstrap-icons.css" rel="stylesheet" media="screen"><link rel="stylesheet" type="text/css" href="https://jena.apache.org/sass/jena.2e9256ae8a47f01e6fe3302389a76b16365a1068c8f7904b39356531928b356a.css" integrity="sha256-LpJWropH8B5v4zAjiadrFjZaEGjI95BLOTVlMZKLNWo=">
     <link rel="shortcut icon" href="/images/favicon.ico" />
     
 </head>
@@ -214,16 +214,16 @@
     <p>This page describes the HTTP Protocol used to control an Fuseki server via
 its administrative interface.</p>
 <ul>
-<li><a href="#operations">Operations</a></li>
-<li><a href="#server-information">Server Information</a></li>
-<li><a href="#datasets-and-services">Datasets and Services</a>
+<li><a href="/documentation/fuseki2/fuseki-server-protocol.html#operations">Operations</a></li>
+<li><a href="/documentation/fuseki2/fuseki-server-protocol.html#server-information">Server Information</a></li>
+<li><a href="/documentation/fuseki2/fuseki-server-protocol.html#datasets-and-services">Datasets and Services</a>
 <ul>
 <li>Adding a Dataset and its Services</li>
 <li>Removing a Dataset</li>
 <li>Dormant and Active</li>
 </ul>
 </li>
-<li><a href="#remove-dataset">Removing a dataset</a></li>
+<li><a href="/documentation/fuseki2/fuseki-server-protocol.html#remove-dataset">Removing a dataset</a></li>
 </ul>
 <p>All admin operations have URL paths starting <code>/$/</code> to avoid clashes with
 dataset names and this prefix is reserved for the Fuseki control functions.
@@ -231,150 +231,150 @@ Further operations may be added within this naming scheme.</p>
 <h2 id="operations">Operations</h2>
 <p>Replace <code>{name}</code> with a dataset name: e.g. <code>/$/backup/myDataset</code>.</p>
 <table>
-  <thead>
-      <tr>
-          <th>Method</th>
-          <th>URL pattern</th>
-          <th>Description</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td></td>
-          <td></td>
-          <td></td>
-      </tr>
-      <tr>
-          <td><tt>GET</tt></td>
-          <td><code>/$/ping</code></td>
-          <td>Check if server is alive</td>
-      </tr>
-      <tr>
-          <td><tt>POST</tt></td>
-          <td><code>/$/ping</code></td>
-          <td></td>
-      </tr>
-      <tr>
-          <td><tt>GET</tt></td>
-          <td><code>/$/server</code></td>
-          <td>Get basic information (version, uptime, datasets&hellip;)</td>
-      </tr>
-      <tr>
-          <td><tt>POST</tt></td>
-          <td><code>/$/server</code></td>
-          <td></td>
-      </tr>
-      <tr>
-          <td><tt>GET</tt></td>
-          <td><code>/$/status</code></td>
-          <td>Alias of <code>/$/server</code></td>
-      </tr>
-      <tr>
-          <td></td>
-          <td></td>
-          <td></td>
-      </tr>
-      <tr>
-          <td><tt>POST</tt></td>
-          <td><code>/$/datasets?...</code></td>
-          <td>Create a new dataset</td>
-      </tr>
-      <tr>
-          <td><tt>GET</tt></td>
-          <td><code>/$/datasets</code></td>
-          <td>Get a list of datasets</td>
-      </tr>
-      <tr>
-          <td><tt>GET</tt></td>
-          <td><code>/$/datasets/{name}</code></td>
-          <td>Get information about a dataset</td>
-      </tr>
-      <tr>
-          <td><tt>DELETE</tt></td>
-          <td><code>/$/datasets/{name}</code></td>
-          <td>Remove a dataset</td>
-      </tr>
-      <tr>
-          <td></td>
-          <td></td>
-          <td></td>
-      </tr>
-      <tr>
-          <td><tt>POST</tt></td>
-          <td><code>/$/compact/{name}?deleteOld=true</code></td>
-          <td>Compact a TDB2 database. Optional remove old storage.</td>
-      </tr>
-      <tr>
-          <td></td>
-          <td></td>
-          <td></td>
-      </tr>
-      <tr>
-          <td><tt>GET</tt></td>
-          <td><code>/$/stats</code></td>
-          <td>Get request statistics for all datasets</td>
-      </tr>
-      <tr>
-          <td><tt>GET</tt></td>
-          <td><code>/$/stats/{name}</code></td>
-          <td>Get request statistics for a dataset</td>
-      </tr>
-      <tr>
-          <td></td>
-          <td></td>
-          <td></td>
-      </tr>
-      <tr>
-          <td><tt>POST</tt></td>
-          <td><code>/$/backup/{name}</code></td>
-          <td></td>
-      </tr>
-      <tr>
-          <td><tt>POST</tt></td>
-          <td><code>/$/backups/{name}</code></td>
-          <td>Alias of <code>/$/backup/{name}</code></td>
-      </tr>
-      <tr>
-          <td><tt>GET</tt></td>
-          <td><code>/$/backups-list</code></td>
-          <td></td>
-      </tr>
-      <tr>
-          <td></td>
-          <td></td>
-          <td></td>
-      </tr>
-      <tr>
-          <td><tt>POST</tt></td>
-          <td><code>/$/sleep</code></td>
-          <td></td>
-      </tr>
-      <tr>
-          <td></td>
-          <td></td>
-          <td></td>
-      </tr>
-      <tr>
-          <td><tt>GET</tt></td>
-          <td><code>/$/tasks</code></td>
-          <td></td>
-      </tr>
-      <tr>
-          <td><tt>GET</tt></td>
-          <td><code>/$/tasks/{name}</code></td>
-          <td></td>
-      </tr>
-      <tr>
-          <td></td>
-          <td></td>
-          <td></td>
-      </tr>
-      <tr>
-          <td><tt>GET</tt></td>
-          <td><code>/$/metrics</code></td>
-          <td></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Method</th>
+					<th>URL pattern</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td></td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><tt>GET</tt></td>
+					<td><code>/$/ping</code></td>
+					<td>Check if server is alive</td>
+			</tr>
+			<tr>
+					<td><tt>POST</tt></td>
+					<td><code>/$/ping</code></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><tt>GET</tt></td>
+					<td><code>/$/server</code></td>
+					<td>Get basic information (version, uptime, datasets&hellip;)</td>
+			</tr>
+			<tr>
+					<td><tt>POST</tt></td>
+					<td><code>/$/server</code></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><tt>GET</tt></td>
+					<td><code>/$/status</code></td>
+					<td>Alias of <code>/$/server</code></td>
+			</tr>
+			<tr>
+					<td></td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><tt>POST</tt></td>
+					<td><code>/$/datasets?...</code></td>
+					<td>Create a new dataset</td>
+			</tr>
+			<tr>
+					<td><tt>GET</tt></td>
+					<td><code>/$/datasets</code></td>
+					<td>Get a list of datasets</td>
+			</tr>
+			<tr>
+					<td><tt>GET</tt></td>
+					<td><code>/$/datasets/{name}</code></td>
+					<td>Get information about a dataset</td>
+			</tr>
+			<tr>
+					<td><tt>DELETE</tt></td>
+					<td><code>/$/datasets/{name}</code></td>
+					<td>Remove a dataset</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><tt>POST</tt></td>
+					<td><code>/$/compact/{name}?deleteOld=true</code></td>
+					<td>Compact a TDB2 database. Optional remove old storage.</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><tt>GET</tt></td>
+					<td><code>/$/stats</code></td>
+					<td>Get request statistics for all datasets</td>
+			</tr>
+			<tr>
+					<td><tt>GET</tt></td>
+					<td><code>/$/stats/{name}</code></td>
+					<td>Get request statistics for a dataset</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><tt>POST</tt></td>
+					<td><code>/$/backup/{name}</code></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><tt>POST</tt></td>
+					<td><code>/$/backups/{name}</code></td>
+					<td>Alias of <code>/$/backup/{name}</code></td>
+			</tr>
+			<tr>
+					<td><tt>GET</tt></td>
+					<td><code>/$/backups-list</code></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td></td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><tt>POST</tt></td>
+					<td><code>/$/sleep</code></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td></td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><tt>GET</tt></td>
+					<td><code>/$/tasks</code></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><tt>GET</tt></td>
+					<td><code>/$/tasks/{name}</code></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td></td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><tt>GET</tt></td>
+					<td><code>/$/metrics</code></td>
+					<td></td>
+			</tr>
+	</tbody>
 </table>
 <h2 id="ping">Ping</h2>
 <p>Pattern: <code>/$/ping</code></p>
@@ -400,22 +400,22 @@ the dataset is persists across restart.</p>
 (this may include loading data from a file) but any changes are lost.</p>
 <p>The parameters are given in the querry string or in an HTML form.</p>
 <table>
-  <thead>
-      <tr>
-          <th>Parameter</th>
-          <th></th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><code>dbType</code></td>
-          <td>Either <code>mem</code> or <code>tdb</code>, <code>tdb1</code>, or <code>tdb2</code></td>
-      </tr>
-      <tr>
-          <td><code>dbName</code></td>
-          <td>URL path name</td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>dbType</code></td>
+					<td>Either <code>mem</code> or <code>tdb</code>, <code>tdb1</code>, or <code>tdb2</code></td>
+			</tr>
+			<tr>
+					<td><code>dbName</code></td>
+					<td>URL path name</td>
+			</tr>
+	</tbody>
 </table>
 <p>The dataset name must not be already in-use.</p>
 <p>Datasets are created in directory <code>databases/</code>.</p>
@@ -432,12 +432,13 @@ configuration are completely deleted and can not be recovered.</p>
 <p>Statistics can be obtained for each dataset or all datasets in a single response.
 <code>/$/stats</code> is  treated as a container for this information.</p>
 <blockquote>
-<p>See <a href="fuseki-server-info.html">Fuseki Server Information</a> for details of statistics kept by a Fuseki server.</p></blockquote>
+<p>See <a href="/documentation/fuseki2/fuseki-server-info.html">Fuseki Server Information</a> for details of statistics kept by a Fuseki server.</p>
+</blockquote>
 <h3 id="backup">Backup</h3>
 <p>Pattern: <code>/$/backup/{name}</code></p>
 <p>This operation initiates a backup and returns a JSON object with the task Id in it.</p>
 <p>Backups are written to the server local directory &lsquo;backups&rsquo; as gzip-compressed N-Quads files.</p>
-<p>See <a href="#tasks">Tasks</a> for how to monitor a backups progress.</p>
+<p>See <a href="/documentation/fuseki2/fuseki-server-protocol.html#tasks">Tasks</a> for how to monitor a backups progress.</p>
 <p>Return: A task is allocated a identifier (usually, a number).</p>
 <pre tabindex="0"><code>{ &#34;taskId&#34; : &#34;{taskId}&#34; }
 </code></pre><p>The task id can be used to construct a URL to get details of the task:</p>
@@ -458,7 +459,7 @@ See issue for more information <a href="https://github.com/apache/jena/issues/15
 <p>Pattern: <code>/$/compact/{name}</code></p>
 <p>This operations initiates a database compaction task and returns a JSON object with the task Id in it.</p>
 <p>The optional parameter and value <code>deleteOld=true</code> deletes the database which currently is compacted after compacting completion.</p>
-<p>Compaction <strong>ONLY</strong> applies to TDB2 datasets, see <a href="../tdb2/tdb2_admin.html#compaction">TDB2 Database Administration</a>
+<p>Compaction <strong>ONLY</strong> applies to TDB2 datasets, see <a href="/documentation/tdb2/tdb2_admin.html#compaction">TDB2 Database Administration</a>
 for more details of this operation.</p>
 <p>You can monitor the status of the task via the Tasks portion of the API.  A successful compaction will have
 the <code>finishPoint</code> field set and <code>success</code> field set to <code>true</code>.</p>

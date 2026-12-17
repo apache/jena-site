@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link href="/css/bootstrap.min.css" rel="stylesheet" media="screen">
-    <link href="/css/bootstrap-icons.css" rel="stylesheet" media="screen"><link rel="stylesheet" type="text/css" href="https://jena.apache.org/sass/jena.706069210dcfe12aa0b14ab37ffa1aeb1df2a8825a259a05879553ec1a2dbb05.css" integrity="sha256-cGBpIQ3P4SqgsUqzf/oa6x3yqIJaJZoFh5VT7BotuwU=">
+    <link href="/css/bootstrap-icons.css" rel="stylesheet" media="screen"><link rel="stylesheet" type="text/css" href="https://jena.apache.org/sass/jena.2e9256ae8a47f01e6fe3302389a76b16365a1068c8f7904b39356531928b356a.css" integrity="sha256-LpJWropH8B5v4zAjiadrFjZaEGjI95BLOTVlMZKLNWo=">
     <link rel="shortcut icon" href="/images/favicon.ico" />
     
 </head>
@@ -189,7 +189,7 @@
       <ul>
         <li><a href="#jdk-httpclientauthenticator">JDK HttpClient.authenticator</a></li>
         <li><a href="#challenge-registration">Challenge registration</a></li>
-        <li><a href="#service"><tt>SERVICE</tt></a></li>
+        <li><a href="#service">SERVICE</a></li>
       </ul>
     </li>
     <li><a href="#authentication-examples">Authentication Examples</a></li>
@@ -198,7 +198,7 @@
 </nav>
   </aside>
   <article class="flex-column me-lg-4">
-    <p><i><a href="../archive/versions/http-auth-old.html">Old documentation</a> (Jena 3.1.1 to Jena 4.2.0)</i></p>
+    <p><i><a href="/documentation/archive/versions/http-auth-old.html">Old documentation</a> (Jena 3.1.1 to Jena 4.2.0)</i></p>
 <p>Jena 4.3.0 and later uses the JDK <code>java.net.http</code> package. Jena adds API support
 for challenge-based authentication and also provide HTTP digest authentication.</p>
 <h2 id="auth">Authentication</h2>
@@ -234,9 +234,9 @@ environment is consulted for registered users-password information. If user and
 password is given, the details as given are used. This latter form is not
 recommended and should only be used if necessary because the password is
 in-clear in the SPARQL query.</p>
-<p>Jena also has <a href="#bearer-authentication">support for bearer authentication</a>.</p>
+<p>Jena also has <a href="/documentation/sparql-apis/http-auth.html#bearer-authentication">support for bearer authentication</a>.</p>
 <h3 id="jdk-httpclientauthenticator">JDK HttpClient.authenticator</h3>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#080;font-style:italic">// Basic or Digest - determined when the challenge happens.</span><span style="color:#bbb">
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#080;font-style:italic">// Basic or Digest - determined when the challenge happens.</span><span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>AuthEnv.<span style="color:#b44">get</span>().<span style="color:#b44">registerUsernamePassword</span>(URI.<span style="color:#b44">create</span>(dataURL),<span style="color:#bbb"> </span><span style="color:#b44">&#34;user&#34;</span>,<span style="color:#bbb"> </span><span style="color:#b44">&#34;password&#34;</span>);<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#a2f;font-weight:bold">try</span><span style="color:#bbb"> </span>(<span style="color:#bbb"> </span>QueryExecution<span style="color:#bbb"> </span>qExec<span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span>QueryExecutionHTTP.<span style="color:#b44">service</span>(dataURL)<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">            </span>.<span style="color:#b44">endpoint</span>(dataURL)<span style="color:#bbb">
@@ -249,17 +249,17 @@ This is not challenge based - any request sent using a <code>HttpClient</code> c
 with an authenticator will include the authentication details.
 (Caution - including sending username/password to the wrong site!).
 Digest authentication must use <code>AuthEnv.get().registerUsernamePassword</code>.</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#bbb">    </span>Authenticator<span style="color:#bbb"> </span>authenticator<span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span>AuthLib.<span style="color:#b44">authenticator</span>(<span style="color:#b44">&#34;user&#34;</span>,<span style="color:#bbb"> </span><span style="color:#b44">&#34;password&#34;</span>);<span style="color:#bbb">
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#bbb">    </span>Authenticator<span style="color:#bbb"> </span>authenticator<span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span>AuthLib.<span style="color:#b44">authenticator</span>(<span style="color:#b44">&#34;user&#34;</span>,<span style="color:#bbb"> </span><span style="color:#b44">&#34;password&#34;</span>);<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>HttpClient<span style="color:#bbb"> </span>httpClient<span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span>HttpClient.<span style="color:#b44">newBuilder</span>()<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">            </span>.<span style="color:#b44">authenticator</span>(authenticator)<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">            </span>.<span style="color:#b44">build</span>();<span style="color:#bbb">
-</span></span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#080;font-style:italic">// Use with RDFConnection      </span><span style="color:#bbb">
+</span></span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#080;font-style:italic">// Use with RDFConnection      </span><span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#a2f;font-weight:bold">try</span><span style="color:#bbb"> </span>(<span style="color:#bbb"> </span>RDFConnection<span style="color:#bbb"> </span>conn<span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span>RDFConnectionRemote.<span style="color:#b44">service</span>(dataURL)<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">            </span>.<span style="color:#b44">httpClient</span>(httpClient)<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">            </span>.<span style="color:#b44">build</span>())<span style="color:#bbb"> </span>{<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span>conn.<span style="color:#b44">queryAsk</span>(<span style="color:#b44">&#34;ASK{}&#34;</span>);<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>}<span style="color:#bbb">
-</span></span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#a2f;font-weight:bold">try</span><span style="color:#bbb"> </span>(<span style="color:#bbb"> </span>QueryExecution<span style="color:#bbb"> </span>qExec<span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span>QueryExecutionHTTP.<span style="color:#b44">service</span>(dataURL)<span style="color:#bbb">
+</span></span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#a2f;font-weight:bold">try</span><span style="color:#bbb"> </span>(<span style="color:#bbb"> </span>QueryExecution<span style="color:#bbb"> </span>qExec<span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span>QueryExecutionHTTP.<span style="color:#b44">service</span>(dataURL)<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">            </span>.<span style="color:#b44">httpClient</span>(httpClient)<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">            </span>.<span style="color:#b44">endpoint</span>(dataURL)<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">            </span>.<span style="color:#b44">queryString</span>(<span style="color:#b44">&#34;ASK{}&#34;</span>)<span style="color:#bbb">
@@ -271,9 +271,9 @@ Digest authentication must use <code>AuthEnv.get().registerUsernamePassword</cod
 the credentials should be used. It supports registration of endpoint prefixes so that one
 registration will apply to all URLs starting with a common root.</p>
 <p>The main function is <code>AuthEnv.get().registerUsernamePassword</code>.</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#bbb">   </span><span style="color:#080;font-style:italic">// Application setup code </span><span style="color:#bbb">
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#bbb">   </span><span style="color:#080;font-style:italic">// Application setup code </span><span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">   </span>AuthEnv.<span style="color:#b44">get</span>().<span style="color:#b44">registerUsernamePassword</span>(<span style="color:#b44">&#34;username&#34;</span>,<span style="color:#bbb"> </span><span style="color:#b44">&#34;password&#34;</span>);<span style="color:#bbb">
-</span></span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#bbb">   </span>...<span style="color:#bbb">
+</span></span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#bbb">   </span>...<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">   </span><span style="color:#a2f;font-weight:bold">try</span><span style="color:#bbb"> </span>(<span style="color:#bbb"> </span>QueryExecution<span style="color:#bbb"> </span>qExec<span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span>QueryExecutionHTTP.<span style="color:#b44">service</span>(dataURL)<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span>.<span style="color:#b44">endpoint</span>(dataURL)<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">        </span>.<span style="color:#b44">queryString</span>(<span style="color:#b44">&#34;ASK{}&#34;</span>)<span style="color:#bbb">
@@ -291,7 +291,7 @@ the registry is consulted and authentication applied.</p>
 that user name is used to look in the authentication registry.</p>
 <p>If the <code>userinfo</code> is of the form &ldquo;username:password&rdquo; then the information as given in the URL is
 used.</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#bbb">    </span>AuthEnv.<span style="color:#b44">get</span>().<span style="color:#b44">registerUsernamePassword</span>(URI.<span style="color:#b44">create</span>(<span style="color:#b44">&#34;http://host/sparql&#34;</span>),<span style="color:#bbb"> </span><span style="color:#b44">&#34;u&#34;</span>,<span style="color:#bbb"> </span><span style="color:#b44">&#34;p&#34;</span>);<span style="color:#bbb">
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#bbb">    </span>AuthEnv.<span style="color:#b44">get</span>().<span style="color:#b44">registerUsernamePassword</span>(URI.<span style="color:#b44">create</span>(<span style="color:#b44">&#34;http://host/sparql&#34;</span>),<span style="color:#bbb"> </span><span style="color:#b44">&#34;u&#34;</span>,<span style="color:#bbb"> </span><span style="color:#b44">&#34;p&#34;</span>);<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">     </span><span style="color:#080;font-style:italic">// Registration applies to SERVICE.</span><span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>Query<span style="color:#bbb"> </span>query<span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span>QueryFactory.<span style="color:#b44">create</span>(<span style="color:#b44">&#34;SELECT * { SERVICE &lt;http://host/sparql&gt; { ?s ?p ?o } }&#34;</span>);<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#a2f;font-weight:bold">try</span><span style="color:#bbb"> </span>(<span style="color:#bbb"> </span>QueryExecution<span style="color:#bbb"> </span>qExec<span style="color:#bbb"> </span><span style="color:#666">=</span><span style="color:#bbb"> </span>QueryExecution.<span style="color:#b44">create</span>().<span style="color:#b44">query</span>(query).<span style="color:#b44">dataset</span>(...).<span style="color:#b44">build</span>()<span style="color:#bbb"> </span>)<span style="color:#bbb"> </span>{<span style="color:#bbb">
@@ -327,7 +327,7 @@ to the server.</p>
       <ul>
         <li><a href="#jdk-httpclientauthenticator">JDK HttpClient.authenticator</a></li>
         <li><a href="#challenge-registration">Challenge registration</a></li>
-        <li><a href="#service"><tt>SERVICE</tt></a></li>
+        <li><a href="#service">SERVICE</a></li>
       </ul>
     </li>
     <li><a href="#authentication-examples">Authentication Examples</a></li>

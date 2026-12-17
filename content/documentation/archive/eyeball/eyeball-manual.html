@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link href="/css/bootstrap.min.css" rel="stylesheet" media="screen">
-    <link href="/css/bootstrap-icons.css" rel="stylesheet" media="screen"><link rel="stylesheet" type="text/css" href="https://jena.apache.org/sass/jena.706069210dcfe12aa0b14ab37ffa1aeb1df2a8825a259a05879553ec1a2dbb05.css" integrity="sha256-cGBpIQ3P4SqgsUqzf/oa6x3yqIJaJZoFh5VT7BotuwU=">
+    <link href="/css/bootstrap-icons.css" rel="stylesheet" media="screen"><link rel="stylesheet" type="text/css" href="https://jena.apache.org/sass/jena.2e9256ae8a47f01e6fe3302389a76b16365a1068c8f7904b39356531928b356a.css" integrity="sha256-LpJWropH8B5v4zAjiadrFjZaEGjI95BLOTVlMZKLNWo=">
     <link rel="shortcut icon" href="/images/favicon.ico" />
     
 </head>
@@ -289,7 +289,7 @@ The <a href="https://svn.apache.org/viewvc/jena/Scratch/Eyeball/trunk/">original
 See
 the release notes for descriptions of changes
 from previous versions. Eyeball was a part of the
-<a href="/">Jena</a> family of RDF/OWL tools.</p>
+<a href="/index.html">Jena</a> family of RDF/OWL tools.</p>
 <p>Throughout this document, the prefix <code>eye:</code> stands for the URL
 <code>http://jena.hpl.hp.com/Eyeball\#</code>.</p>
 <h2 id="introduction">Introduction</h2>
@@ -411,7 +411,7 @@ configuration files to load. A single configuration model is
 constructed as the union of the contents of those files. If this
 option is omitted, the default configuration file
 <em>etc/eyeball-config.n3</em> is loaded. See
-<a href="#inside-configuration">inside the Eyeball configuration file</a> for
+<a href="/documentation/archive/eyeball/eyeball-manual.html#inside-configuration">inside the Eyeball configuration file</a> for
 details of the configuration file.</p>
 <pre><code>-config my-hacked-config-file.n3
 -config etc/eyeball-config.n3 extras.ttl
@@ -466,7 +466,7 @@ set of inspectors with short name <em>defaultInspectors</em>. Additional
 inspectors can be enabled using the <em>-include</em> option, and default
 inspectors can be disabled using the <em>-exclude</em> option. See below
 for the available inspectors and their short names, and see
-<a href="#inspectors-configuration">inspectors configuration</a> for how to
+<a href="/documentation/archive/eyeball/eyeball-manual.html#inspectors-configuration">inspectors configuration</a> for how to
 configure inspectors.</p>
 <pre><code>-include list all-typed
 -exclude cardinality
@@ -552,7 +552,7 @@ given <code>rdf:type</code> <code>rdf:Property</code> or some subclass of it.</p
 <p>Checks that every URI in the model is well-formed according to the
 rules of the Jena IRI library. May apply additional rules specified
 in the configuration file: see
-<a href="#uri-configuration">uri configuration</a> later for details.</p>
+<a href="/documentation/archive/eyeball/eyeball-manual.html#uri-configuration">uri configuration</a> later for details.</p>
 <h3 id="literalinspector-short-name-literal">LiteralInspector (short name: &ldquo;literal&rdquo;)</h3>
 <p>Checks literals for syntactically correct language codes,
 syntactically correct datatype URIs (using the same rules as the
@@ -574,7 +574,7 @@ namespace &ndash; that is, it assumes that the schemas define a closed
 set of URIs.</p>
 <p>The inspector may be configured to suppress this check for
 specified namespaces: see
-<a href="#configure-vocabulary">vocabulary configuration</a> later.</p>
+<a href="/documentation/archive/eyeball/eyeball-manual.html#configure-vocabulary">vocabulary configuration</a> later.</p>
 <h3 id="owlsyntaxinspector-short-name-owl">OwlSyntaxInspector (short name: &ldquo;owl&rdquo;)</h3>
 <p>This inspector looks for &ldquo;suspicious restrictions&rdquo; which have some
 of the OWL restriction properties but not exactly one
@@ -582,7 +582,7 @@ owl:onProperty and exactly one constraint (owl:allValuesFrom,
 etc).</p>
 <h3 id="sparqldriveninspector-short-name-sparql">SparqlDrivenInspector (short name: &ldquo;sparql&rdquo;)</h3>
 <p>The SparqlDrivenInspector is configured according to
-<a href="#sparql-driven">configuring the SPARQL-driven inspector</a>, and
+<a href="/documentation/archive/eyeball/eyeball-manual.html#sparql-driven">configuring the SPARQL-driven inspector</a>, and
 applies arbitrary SPARQL queries to the model. The queries can be
 required to match or prohibited from matching; a problem is
 reported if the constraint fails.</p>
@@ -660,62 +660,62 @@ in any of the <em>-assumed</em> schemas.</p>
 user-specified spelling constraint. <em>Reason</em> is a resource or
 string identifying the reason.</p>
 <table>
-  <thead>
-      <tr>
-          <th>reason</th>
-          <th>explanation</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>eye:uriContainsSpaces</td>
-          <td>the URI contains unencoded spaces, probably as a result of sloppy use of file: URLs.</td>
-      </tr>
-      <tr>
-          <td>eye:uriFileInappropriate</td>
-          <td>a URI used as a namespace is a file: URI, which is inappropriate as a global identifier.</td>
-      </tr>
-      <tr>
-          <td>eye:uriHasNoScheme</td>
-          <td>a URI has no scheme field, probably a misused relative URI.</td>
-      </tr>
-      <tr>
-          <td>eye:schemeShouldBeLowercase</td>
-          <td>the scheme part of a URI is not lower-case; while technically correct, this is not usual practice.</td>
-      </tr>
-      <tr>
-          <td>eye:uriFailsPattern</td>
-          <td>a URI fails the pattern appropriate to its schema (as defined in the configuration for this eyeball).</td>
-      </tr>
-      <tr>
-          <td>eye:unrecognisedScheme</td>
-          <td>the URI scheme is unknown, perhaps a misplaced QName.</td>
-      </tr>
-      <tr>
-          <td>eye:uriNoHttpAuthority</td>
-          <td>an http: URI has no authority (domain name/port) component.</td>
-      </tr>
-      <tr>
-          <td>eye:uriSyntaxFailure</td>
-          <td>the URI can&rsquo;t be parsed using the general URI syntax, even with any spaces removed.</td>
-      </tr>
-      <tr>
-          <td>eye:namespaceEndsWithNameCharacter</td>
-          <td>a namespace URI ends in a character that can appear in a name, leading to possible ambiguities.</td>
-      </tr>
-      <tr>
-          <td>eye:uriHasNoLocalname</td>
-          <td>a URI has no local name according to the XML name-splitting rules. (For example, the URI <em><a href="http://x.com/foo">http://x.com/foo</a>#12345</em> has no local name because a local name cannot start with a digit.)</td>
-      </tr>
-      <tr>
-          <td>&ldquo;did not match required pattern <em>Tail<sub>i</sub></em> for prefix <em>Head</em>&rdquo;.</td>
-          <td>This badURI starts with <em>Head</em>, but the remainder doesn&rsquo;t match any of the *Tail<sub>i</sub>*s associated with that prefix.</td>
-      </tr>
-      <tr>
-          <td>&ldquo;matched prohibited pattern <em>Tail</em> for prefix <em>Head</em>&rdquo;.</td>
-          <td>This badURI starts with <em>Head</em>, and the remainder matched a prohibited <em>Tail</em> associated with that prefix.</td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>reason</th>
+					<th>explanation</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>eye:uriContainsSpaces</td>
+					<td>the URI contains unencoded spaces, probably as a result of sloppy use of file: URLs.</td>
+			</tr>
+			<tr>
+					<td>eye:uriFileInappropriate</td>
+					<td>a URI used as a namespace is a file: URI, which is inappropriate as a global identifier.</td>
+			</tr>
+			<tr>
+					<td>eye:uriHasNoScheme</td>
+					<td>a URI has no scheme field, probably a misused relative URI.</td>
+			</tr>
+			<tr>
+					<td>eye:schemeShouldBeLowercase</td>
+					<td>the scheme part of a URI is not lower-case; while technically correct, this is not usual practice.</td>
+			</tr>
+			<tr>
+					<td>eye:uriFailsPattern</td>
+					<td>a URI fails the pattern appropriate to its schema (as defined in the configuration for this eyeball).</td>
+			</tr>
+			<tr>
+					<td>eye:unrecognisedScheme</td>
+					<td>the URI scheme is unknown, perhaps a misplaced QName.</td>
+			</tr>
+			<tr>
+					<td>eye:uriNoHttpAuthority</td>
+					<td>an http: URI has no authority (domain name/port) component.</td>
+			</tr>
+			<tr>
+					<td>eye:uriSyntaxFailure</td>
+					<td>the URI can&rsquo;t be parsed using the general URI syntax, even with any spaces removed.</td>
+			</tr>
+			<tr>
+					<td>eye:namespaceEndsWithNameCharacter</td>
+					<td>a namespace URI ends in a character that can appear in a name, leading to possible ambiguities.</td>
+			</tr>
+			<tr>
+					<td>eye:uriHasNoLocalname</td>
+					<td>a URI has no local name according to the XML name-splitting rules. (For example, the URI <em><a href="http://x.com/foo">http://x.com/foo</a>#12345</em> has no local name because a local name cannot start with a digit.)</td>
+			</tr>
+			<tr>
+					<td>&ldquo;did not match required pattern <em>Tail<sub>i</sub></em> for prefix <em>Head</em>&rdquo;.</td>
+					<td>This badURI starts with <em>Head</em>, but the remainder doesn&rsquo;t match any of the *Tail<sub>i</sub>*s associated with that prefix.</td>
+			</tr>
+			<tr>
+					<td>&ldquo;matched prohibited pattern <em>Tail</em> for prefix <em>Head</em>&rdquo;.</td>
+					<td>This badURI starts with <em>Head</em>, and the remainder matched a prohibited <em>Tail</em> associated with that prefix.</td>
+			</tr>
+	</tbody>
 </table>
 <h3 id="literalinspector-illegal-language-code">LiteralInspector: illegal language code</h3>
 <pre><code>[] eye:badLanguage &quot;*badCode*&quot;; eye:onLiteral &quot;*spelling*&quot;.

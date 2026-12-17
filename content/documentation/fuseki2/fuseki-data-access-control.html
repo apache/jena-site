@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link href="/css/bootstrap.min.css" rel="stylesheet" media="screen">
-    <link href="/css/bootstrap-icons.css" rel="stylesheet" media="screen"><link rel="stylesheet" type="text/css" href="https://jena.apache.org/sass/jena.706069210dcfe12aa0b14ab37ffa1aeb1df2a8825a259a05879553ec1a2dbb05.css" integrity="sha256-cGBpIQ3P4SqgsUqzf/oa6x3yqIJaJZoFh5VT7BotuwU=">
+    <link href="/css/bootstrap-icons.css" rel="stylesheet" media="screen"><link rel="stylesheet" type="text/css" href="https://jena.apache.org/sass/jena.2e9256ae8a47f01e6fe3302389a76b16365a1068c8f7904b39356531928b356a.css" integrity="sha256-LpJWropH8B5v4zAjiadrFjZaEGjI95BLOTVlMZKLNWo=">
     <link rel="shortcut icon" href="/images/favicon.ico" />
     
 </head>
@@ -220,44 +220,44 @@ on endpoints and also on specific graphs within a dataset. It also
 provides native https to protect data in-flight.</p>
 <p><a href="/documentation/fuseki2/fuseki-plain.html">Fuseki Main</a>
 provides some common patterns of authentication and also
-<a href="#graph-acl">Graph level Data Access Control</a> to provide control over the visibility of
+<a href="/documentation/fuseki2/fuseki-data-access-control.html#graph-acl">Graph level Data Access Control</a> to provide control over the visibility of
 graphs within a dataset, including the union graph of a dataset and
 the default graph. Currently, Graph level access control only applies to
 read-only datasets.</p>
 <p>Fuseki Full (Fuseki with the UI) can be used when <a href="/documentation/fuseki2/fuseki-webapp.html#fuseki-web-application">run in a web application
 server such as
 Tomcat</a> to
-provide authentication of the user.  See &ldquo;<a href="fuseki-security">Fuseki Security</a>&rdquo;
+provide authentication of the user.  See &ldquo;<a href="/documentation/fuseki2/fuseki-security.html">Fuseki Security</a>&rdquo;
 for configuring security over the whole of the Fuseki UI.</p>
 <p>This page applies to Fuseki Main.</p>
 <h2 id="https">HTTPS</h2>
 <p>HTTPS support is configured from the fuseki server command line.</p>
 <table>
-  <thead>
-      <tr>
-          <th>Server Argument</th>
-          <th></th>
-          <th></th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><tt>&ndash;https=<i>SETUP</i></tt></td>
-          <td>Path name of the file for certificate details.</td>
-          <td></td>
-      </tr>
-      <tr>
-          <td><tt>&ndash;httpsPort=<i>PORT</i></tt></td>
-          <td>The port for https</td>
-          <td>Default: 3043</td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Server Argument</th>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><tt>&ndash;https=<i>SETUP</i></tt></td>
+					<td>Path name of the file for certificate details.</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><tt>&ndash;httpsPort=<i>PORT</i></tt></td>
+					<td>The port for https</td>
+					<td>Default: 3043</td>
+			</tr>
+	</tbody>
 </table>
 <p>The <code>--https</code> argument names a file in JSON which includes the name of
 the certificate file and password for the certificate.</p>
 <h3 id="https-details">HTTPS certificate details file</h3>
 <p>The file is a simple JSON file:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{ <span style="color:#008000;font-weight:bold">&#34;keystore&#34;</span>: <span style="color:#b44">&#34;path/keystore/file&#34;</span>, <span style="color:#008000;font-weight:bold">&#34;passwd&#34;</span>: <span style="color:#b44">&#34;keystorePassword&#34;</span> }
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{ <span style="color:#008000;font-weight:bold">&#34;keystore&#34;</span>: <span style="color:#b44">&#34;path/keystore/file&#34;</span>, <span style="color:#008000;font-weight:bold">&#34;passwd&#34;</span>: <span style="color:#b44">&#34;keystorePassword&#34;</span> }
 </span></span></code></pre></div><p>This file must be protected by file access settings so that it can only
 be read by the userid running the server.  One way is to put the
 keystore certificate and the certificate details file in the same
@@ -267,7 +267,7 @@ directory, then make the directory secure.</p>
 stops some attacks. What it does not do is guarantee the identity of the
 host name of the Fuseki server to the client system. A signed certificate provides that through the chain of trust. A self-signed certificate does protect data in HTTP responses.</p>
 <p>A self-signed certificate can be generated with:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ keytool -keystore <span style="color:#b8860b">$keystore</span> -alias jetty -genkey -keyalg RSA
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ keytool -keystore <span style="color:#b8860b">$keystore</span> -alias jetty -genkey -keyalg RSA
 </span></span></code></pre></div><p>For information on creating a certificate, see the Jetty documentation
 for <a href="http://www.eclipse.org/jetty/documentation/current/configuring-ssl.html#generating-key-pairs-and-certificates">generating certificates</a>.</p>
 <h2 id="authentication">Authentication</h2>
@@ -276,30 +276,30 @@ is establishing the identity of the principal (user or program) accessing the
 system. Fuseki Main provides users/password setup and HTTP authentication,
 <a href="https://en.wikipedia.org/wiki/Digest_access_authentication">digest</a> or
 <a href="https://en.wikipedia.org/wiki/Basic_access_authentication">basic</a>).</p>
-<p>These should be <a href="#https">used with HTTPS</a>.</p>
+<p>These should be <a href="/documentation/fuseki2/fuseki-data-access-control.html#https">used with HTTPS</a>.</p>
 <table>
-  <thead>
-      <tr>
-          <th>Server Argument</th>
-          <th></th>
-          <th></th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><tt>&ndash;passwd=<i>FILE</i></tt></td>
-          <td>Password file</td>
-          <td></td>
-      </tr>
-      <tr>
-          <td><tt>&ndash;auth=</tt></td>
-          <td>&ldquo;basic&rdquo; or &ldquo;digest&rdquo;</td>
-          <td>Default is &ldquo;digest&rdquo;</td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Server Argument</th>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><tt>&ndash;passwd=<i>FILE</i></tt></td>
+					<td>Password file</td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><tt>&ndash;auth=</tt></td>
+					<td>&ldquo;basic&rdquo; or &ldquo;digest&rdquo;</td>
+					<td>Default is &ldquo;digest&rdquo;</td>
+			</tr>
+	</tbody>
 </table>
 <p>These can also be given in the server configuration file:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-turtle" data-lang="turtle"><span style="display:flex;"><span><span style="color:#b8860b">&lt;#server&gt;</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">rdf:</span><span style="color:#008000;font-weight:bold">type</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">Server</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-turtle" data-lang="turtle"><span style="display:flex;"><span><span style="color:#b8860b">&lt;#server&gt;</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">rdf:</span><span style="color:#008000;font-weight:bold">type</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">Server</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">passwd</span><span style="color:#bbb">  </span><span style="color:#b44">&#34;&lt;i&gt;password_file&lt;/i&gt;&#34;</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">auth</span><span style="color:#bbb">    </span><span style="color:#b44">&#34;&lt;i&gt;digest&lt;/i&gt;&#34;</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>...<span style="color:#bbb">
@@ -309,109 +309,109 @@ system. Fuseki Main provides users/password setup and HTTP authentication,
 <p>Documentation of the <a href="http://www.eclipse.org/jetty/documentation/current/configuring-security.html#hash-login-service">Eclipse Jetty Password file format</a>.</p>
 <p>If different authentication is required, the full facilities of
 <a href="http://www.eclipse.org/jetty/documentation/current/configuring-security.html">Eclipse Jetty configuration</a>
-are available - see <a href="#jetty-configuration">the section below</a>.</p>
+are available - see <a href="/documentation/fuseki2/fuseki-data-access-control.html#jetty-configuration">the section below</a>.</p>
 <h3 id="using-curl">Using <code>curl</code></h3>
 <p>See the <a href="https://curl.haxx.se/docs/manpage.html">curl documentation</a> for full
 details.  This section is a brief summary of some relevant options:</p>
 <table>
-  <thead>
-      <tr>
-          <th>curl argument</th>
-          <th>Value</th>
-          <th>&ndash;</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><code>-n</code>, <code>--netrc</code></td>
-          <td></td>
-          <td>Take passwords from <code>.netrc</code> (<code>_netrc</code> on windows)</td>
-      </tr>
-      <tr>
-          <td><code>--user=</code></td>
-          <td><code>user:password</code></td>
-          <td>Set the user and password (visible to all on the local machine)</td>
-      </tr>
-      <tr>
-          <td><code>--anyauth</code></td>
-          <td></td>
-          <td>Use server nominated authentication scheme</td>
-      </tr>
-      <tr>
-          <td><code>--basic</code></td>
-          <td></td>
-          <td>Use HTTP basic auth</td>
-      </tr>
-      <tr>
-          <td><code>--digest</code></td>
-          <td></td>
-          <td>Use HTTP digest auth</td>
-      </tr>
-      <tr>
-          <td><code>-k</code>, <code>--insecure</code></td>
-          <td></td>
-          <td>Don&rsquo;t check HTTPS certificate.<br/> This allows for self-signed or expired certificates, or ones with the wrong host name.</td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>curl argument</th>
+					<th>Value</th>
+					<th>&ndash;</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>-n</code>, <code>--netrc</code></td>
+					<td></td>
+					<td>Take passwords from <code>.netrc</code> (<code>_netrc</code> on windows)</td>
+			</tr>
+			<tr>
+					<td><code>--user=</code></td>
+					<td><code>user:password</code></td>
+					<td>Set the user and password (visible to all on the local machine)</td>
+			</tr>
+			<tr>
+					<td><code>--anyauth</code></td>
+					<td></td>
+					<td>Use server nominated authentication scheme</td>
+			</tr>
+			<tr>
+					<td><code>--basic</code></td>
+					<td></td>
+					<td>Use HTTP basic auth</td>
+			</tr>
+			<tr>
+					<td><code>--digest</code></td>
+					<td></td>
+					<td>Use HTTP digest auth</td>
+			</tr>
+			<tr>
+					<td><code>-k</code>, <code>--insecure</code></td>
+					<td></td>
+					<td>Don&rsquo;t check HTTPS certificate.<br/> This allows for self-signed or expired certificates, or ones with the wrong host name.</td>
+			</tr>
+	</tbody>
 </table>
 <h3 id="using-wget">Using <code>wget</code></h3>
 <p>See the <a href="https://www.gnu.org/software/wget/manual/wget.html">wget documentation</a> for full
 details.  This section is a brief summary of some relevant options:</p>
 <table>
-  <thead>
-      <tr>
-          <th>wget argument</th>
-          <th>Value</th>
-          <th>&ndash;</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><code>--http-user</code></td>
-          <td>user name</td>
-          <td>Set the user.</td>
-      </tr>
-      <tr>
-          <td><code>--http-password</code></td>
-          <td>password</td>
-          <td>Set the password (visible to all on the local machine)</td>
-      </tr>
-      <tr>
-          <td></td>
-          <td></td>
-          <td><code>wget</code> uses users/password from <code>.wgetrc</code> or <code>.netrc</code> by default.</td>
-      </tr>
-      <tr>
-          <td><code>--no-check-certificate</code></td>
-          <td></td>
-          <td>Don&rsquo;t check HTTPS certificate.<br/> This allows for self-signed or expired, certificates or ones with the wrong host name.</td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>wget argument</th>
+					<th>Value</th>
+					<th>&ndash;</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>--http-user</code></td>
+					<td>user name</td>
+					<td>Set the user.</td>
+			</tr>
+			<tr>
+					<td><code>--http-password</code></td>
+					<td>password</td>
+					<td>Set the password (visible to all on the local machine)</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td></td>
+					<td><code>wget</code> uses users/password from <code>.wgetrc</code> or <code>.netrc</code> by default.</td>
+			</tr>
+			<tr>
+					<td><code>--no-check-certificate</code></td>
+					<td></td>
+					<td>Don&rsquo;t check HTTPS certificate.<br/> This allows for self-signed or expired, certificates or ones with the wrong host name.</td>
+			</tr>
+	</tbody>
 </table>
 <h2 id="acl">Access Control Lists</h2>
 <p>ACLs can be applied to the server as a whole, to a dataset, to endpoints, and to
 graphs within a dataset. This section covers server, dataset and endpoint access control
-lists. Graph-level access control is <a href="#graph-acl">covered below</a>.</p>
+lists. Graph-level access control is <a href="/documentation/fuseki2/fuseki-data-access-control.html#graph-acl">covered below</a>.</p>
 <p>Access control lists (ACL) as part of the server configuration file.</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ fuseki --conf configFile.ttl
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>$ fuseki --conf configFile.ttl
 </span></span></code></pre></div><p>ACLs are provided by the <code>fuseki:allowedUsers</code> property</p>
 <h3 id="alloweduser">Format of <code>fuseki:allowedUsers</code></h3>
 <p>The list of users allowed access can be an RDF list or repeated use of
 the property or a mixture. The different settings are combined into one ACL.</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-turtle" data-lang="turtle"><span style="display:flex;"><span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">allowedUsers</span><span style="color:#bbb">    </span><span style="color:#b44">&#34;user1&#34;</span>,<span style="color:#bbb"> </span><span style="color:#b44">&#34;user2&#34;</span>,<span style="color:#bbb"> </span><span style="color:#b44">&#34;user3&#34;</span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">allowedUsers</span><span style="color:#bbb">    </span><span style="color:#b44">&#34;user3&#34;</span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">allowedUsers</span><span style="color:#bbb">    </span>(<span style="color:#bbb"> </span><span style="color:#b44">&#34;user1&#34;</span><span style="color:#bbb"> </span><span style="color:#b44">&#34;user2&#34;</span><span style="color:#bbb"> </span><span style="color:#b44">&#34;user3&#34;</span>)<span style="color:#bbb"> </span>;<span style="color:#bbb">
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-turtle" data-lang="turtle"><span style="display:flex;"><span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">allowedUsers</span><span style="color:#bbb">    </span><span style="color:#b44">&#34;user1&#34;</span>,<span style="color:#bbb"> </span><span style="color:#b44">&#34;user2&#34;</span>,<span style="color:#bbb"> </span><span style="color:#b44">&#34;user3&#34;</span>;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">allowedUsers</span><span style="color:#bbb">    </span><span style="color:#b44">&#34;user3&#34;</span>;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">allowedUsers</span><span style="color:#bbb">    </span>(<span style="color:#bbb"> </span><span style="color:#b44">&#34;user1&#34;</span><span style="color:#bbb"> </span><span style="color:#b44">&#34;user2&#34;</span><span style="color:#bbb"> </span><span style="color:#b44">&#34;user3&#34;</span>)<span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span></code></pre></div><p>There is a special user name &ldquo;*&rdquo; which means &ldquo;any authenticated user&rdquo;.</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-turtle" data-lang="turtle"><span style="display:flex;"><span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">allowedUsers</span><span style="color:#bbb">  </span><span style="color:#b44">&#34;*&#34;</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-turtle" data-lang="turtle"><span style="display:flex;"><span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">allowedUsers</span><span style="color:#bbb">  </span><span style="color:#b44">&#34;*&#34;</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span></code></pre></div><h3 id="server-acl">Server Level ACLs</h3>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-turtle" data-lang="turtle"><span style="display:flex;"><span><span style="color:#b8860b">&lt;#server&gt;</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">rdf:</span><span style="color:#008000;font-weight:bold">type</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">Server</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-turtle" data-lang="turtle"><span style="display:flex;"><span><span style="color:#b8860b">&lt;#server&gt;</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">rdf:</span><span style="color:#008000;font-weight:bold">type</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">Server</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">   </span><span style="color:#b8860b">&lt;b&gt;</span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">allowedUsers</span><span style="color:#bbb">    </span><span style="color:#b44">&#34;user1&#34;</span>,<span style="color:#bbb"> </span><span style="color:#b44">&#34;user2&#34;</span>,<span style="color:#bbb"> </span><span style="color:#b44">&#34;user3&#34;</span>;<span style="color:#b8860b">&lt;/b&gt;</span><span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">   </span>...<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">   </span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">services</span><span style="color:#bbb"> </span>(<span style="color:#bbb"> </span>...<span style="color:#bbb"> </span>)<span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">   </span>...<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">   </span>.<span style="color:#bbb">
 </span></span></span></code></pre></div><p>A useful pattern is:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-turtle" data-lang="turtle"><span style="display:flex;"><span><span style="color:#b8860b">&lt;#server&gt;</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">rdf:</span><span style="color:#008000;font-weight:bold">type</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">Server</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-turtle" data-lang="turtle"><span style="display:flex;"><span><span style="color:#b8860b">&lt;#server&gt;</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">rdf:</span><span style="color:#008000;font-weight:bold">type</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">Server</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">   </span><span style="color:#b8860b">&lt;b&gt;</span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">allowedUsers</span><span style="color:#bbb">    </span><span style="color:#b44">&#34;*&#34;</span>;<span style="color:#b8860b">&lt;/b&gt;</span><span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">   </span>...<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">   </span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">services</span><span style="color:#bbb"> </span>(<span style="color:#bbb"> </span>...<span style="color:#bbb"> </span>)<span style="color:#bbb"> </span>;<span style="color:#bbb">
@@ -424,7 +424,7 @@ those in the password file.</p>
 to all requests to the endpoints of the dataset.</p>
 <p>Any server-wide &ldquo;allowedUsers&rdquo; configuration also applies and both
 levels must allow the user access.</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-turtle" data-lang="turtle"><span style="display:flex;"><span><span style="color:#b8860b">&lt;#service_auth&gt;</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">rdf:</span><span style="color:#008000;font-weight:bold">type</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">Service</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-turtle" data-lang="turtle"><span style="display:flex;"><span><span style="color:#b8860b">&lt;#service_auth&gt;</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">rdf:</span><span style="color:#008000;font-weight:bold">type</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">Service</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#00f;font-weight:bold">rdfs:</span><span style="color:#008000;font-weight:bold">label</span><span style="color:#bbb">                      </span><span style="color:#b44">&#34;ACL controlled dataset&#34;</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">name</span><span style="color:#bbb">                     </span><span style="color:#b44">&#34;db-acl&#34;</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">
@@ -451,27 +451,27 @@ levels must allow the user access.</p>
 <p>An access control list can be applied to an individual endpoint.
 Again, any  other &ldquo;allowedUsers&rdquo; configuration, service-wide, or
 server-wide) also applies.</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-turtle" data-lang="turtle"><span style="display:flex;"><span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">endpoint</span><span style="color:#bbb"> </span>[<span style="color:#bbb"> 
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-turtle" data-lang="turtle"><span style="display:flex;"><span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">endpoint</span><span style="color:#bbb"> </span>[<span style="color:#bbb"> 
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">operation</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">query</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">name</span><span style="color:#bbb"> </span><span style="color:#b44">&#34;query&#34;</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">allowedUsers</span><span style="color:#bbb"> </span><span style="color:#b44">&#34;user1&#34;</span>,<span style="color:#bbb"> </span><span style="color:#b44">&#34;user2&#34;</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span>];<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">endpoint</span><span style="color:#bbb"> </span>[<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>];<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">endpoint</span><span style="color:#bbb"> </span>[<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">operation</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">update</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">name</span><span style="color:#bbb"> </span><span style="color:#b44">&#34;update&#34;</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">allowedUsers</span><span style="color:#bbb"> </span><span style="color:#b44">&#34;user1&#34;</span><span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span>]<span style="color:#bbb"> </span>;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span>]<span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span></code></pre></div><p>Only <em>user1</em> can use SPARQL update; both <em>user1</em> and
 <em>user2</em> can use SPARQL query.</p>
 <h2 id="graph-acl">Graph Access Control Lists</h2>
 <p>Graph level access control is defined using a specific dataset
 implementation for the service.</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-turtle" data-lang="turtle"><span style="display:flex;"><span><span style="color:#b8860b">&lt;#access_dataset&gt;</span><span style="color:#bbb">  </span><span style="color:#00f;font-weight:bold">rdf:</span><span style="color:#008000;font-weight:bold">type</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">access:</span><span style="color:#008000;font-weight:bold">AccessControlledDataset</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-turtle" data-lang="turtle"><span style="display:flex;"><span><span style="color:#b8860b">&lt;#access_dataset&gt;</span><span style="color:#bbb">  </span><span style="color:#00f;font-weight:bold">rdf:</span><span style="color:#008000;font-weight:bold">type</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">access:</span><span style="color:#008000;font-weight:bold">AccessControlledDataset</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#00f;font-weight:bold">access:</span><span style="color:#008000;font-weight:bold">registry</span><span style="color:#bbb">   </span>...<span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#00f;font-weight:bold">access:</span><span style="color:#008000;font-weight:bold">dataset</span><span style="color:#bbb">    </span>...<span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>.<span style="color:#bbb">
-</span></span></span></code></pre></div><p>Graph ACLs are defined in a <a href="#graph-security-registry">Graph Security Registry</a> which lists the users and graph URIs.</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-turtle" data-lang="turtle"><span style="display:flex;"><span><span style="color:#b8860b">&lt;#service_tdb2&gt;</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">rdf:</span><span style="color:#008000;font-weight:bold">type</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">Service</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
+</span></span></span></code></pre></div><p>Graph ACLs are defined in a <a href="/documentation/fuseki2/fuseki-data-access-control.html#graph-security-registry">Graph Security Registry</a> which lists the users and graph URIs.</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-turtle" data-lang="turtle"><span style="display:flex;"><span><span style="color:#b8860b">&lt;#service_tdb2&gt;</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">rdf:</span><span style="color:#008000;font-weight:bold">type</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">Service</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#00f;font-weight:bold">rdfs:</span><span style="color:#008000;font-weight:bold">label</span><span style="color:#bbb">                      </span><span style="color:#b44">&#34;Graph-level access controlled dataset&#34;</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">name</span><span style="color:#bbb">                     </span><span style="color:#b44">&#34;db-graph-acl&#34;</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#080;font-style:italic">## Read-only operations on the dataset URL.</span><span style="color:#bbb">
@@ -480,16 +480,16 @@ implementation for the service.</p>
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#00f;font-weight:bold">fuseki:</span><span style="color:#008000;font-weight:bold">dataset</span><span style="color:#bbb">                  </span><span style="color:#b8860b">&lt;b&gt;&lt;#access_dataset&gt;&lt;/b&gt;</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>.<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span><span style="color:#080;font-style:italic"># Define access on the dataset.</span><span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span><span style="color:#b8860b">&lt;#access_dataset&gt;</span><span style="color:#bbb">  </span><span style="color:#00f;font-weight:bold">rdf:</span><span style="color:#008000;font-weight:bold">type</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">access:</span><span style="color:#008000;font-weight:bold">AccessControlledDataset</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#080;font-style:italic"># Define access on the dataset.</span><span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#b8860b">&lt;#access_dataset&gt;</span><span style="color:#bbb">  </span><span style="color:#00f;font-weight:bold">rdf:</span><span style="color:#008000;font-weight:bold">type</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">access:</span><span style="color:#008000;font-weight:bold">AccessControlledDataset</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#00f;font-weight:bold">access:</span><span style="color:#008000;font-weight:bold">registry</span><span style="color:#bbb">   </span><span style="color:#b8860b">&lt;#securityRegistry&gt;</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#00f;font-weight:bold">access:</span><span style="color:#008000;font-weight:bold">dataset</span><span style="color:#bbb">    </span><span style="color:#b8860b">&lt;#tdb_dataset_shared&gt;</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>.<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span><span style="color:#b8860b">&lt;#securityRegistry&gt;</span><span style="color:#00f;font-weight:bold">rdf:</span><span style="color:#008000;font-weight:bold">type</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">access:</span><span style="color:#008000;font-weight:bold">SecurityRegistry</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#b8860b">&lt;#securityRegistry&gt;</span><span style="color:#00f;font-weight:bold">rdf:</span><span style="color:#008000;font-weight:bold">type</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">access:</span><span style="color:#008000;font-weight:bold">SecurityRegistry</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">   </span>.<span style="color:#bbb"> </span>.<span style="color:#bbb"> </span>.<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span><span style="color:#bbb"></span><span style="color:#b8860b">&lt;#tdb_dataset_shared&gt;</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">rdf:</span><span style="color:#008000;font-weight:bold">type</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">tdb:</span><span style="color:#008000;font-weight:bold">DatasetTDB</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
+</span></span></span><span style="display:flex;"><span><span style="color:#b8860b">&lt;#tdb_dataset_shared&gt;</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">rdf:</span><span style="color:#008000;font-weight:bold">type</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">tdb:</span><span style="color:#008000;font-weight:bold">DatasetTDB</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span>.<span style="color:#bbb"> </span>.<span style="color:#bbb"> </span>.<span style="color:#bbb">
 </span></span></span></code></pre></div><p>All dataset storage types are supported. TDB1 and TDB2 have special implementations for handling graph access control.</p>
 <h3 id="graph-security-registry">Graph Security Registry</h3>
@@ -497,7 +497,7 @@ implementation for the service.</p>
 either a list format &ldquo;(user graph1 graph2 &hellip;)&rdquo; or as RDF properties
 <code>access:user</code> and <code>access:graphs</code>. The property <code>access:graphs</code> has graph URI or a
 list of URIs as its object.</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-turtle" data-lang="turtle"><span style="display:flex;"><span><span style="color:#b8860b">&lt;#securityRegistry&gt;</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">rdf:</span><span style="color:#008000;font-weight:bold">type</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">access:</span><span style="color:#008000;font-weight:bold">SecurityRegistry</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-turtle" data-lang="turtle"><span style="display:flex;"><span><span style="color:#b8860b">&lt;#securityRegistry&gt;</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">rdf:</span><span style="color:#008000;font-weight:bold">type</span><span style="color:#bbb"> </span><span style="color:#00f;font-weight:bold">access:</span><span style="color:#008000;font-weight:bold">SecurityRegistry</span><span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#00f;font-weight:bold">access:</span><span style="color:#008000;font-weight:bold">entry</span><span style="color:#bbb"> </span>(<span style="color:#bbb"> </span><span style="color:#b44">&#34;user1&#34;</span><span style="color:#bbb"> </span><span style="color:#b8860b">&lt;http://host/graphname1&gt;</span><span style="color:#bbb">  </span><span style="color:#b8860b">&lt;http://host/graphname2&gt;</span><span style="color:#bbb"> </span>)<span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">    </span><span style="color:#00f;font-weight:bold">access:</span><span style="color:#008000;font-weight:bold">entry</span><span style="color:#bbb"> </span>(<span style="color:#bbb"> </span><span style="color:#b44">&#34;user1&#34;</span><span style="color:#bbb"> </span><span style="color:#b8860b">&lt;http://host/graphname3&gt;</span><span style="color:#bbb"> </span>)<span style="color:#bbb"> </span>;<span style="color:#bbb">
 </span></span></span><span style="display:flex;"><span><span style="color:#bbb">

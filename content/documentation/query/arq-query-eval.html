@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link href="/css/bootstrap.min.css" rel="stylesheet" media="screen">
-    <link href="/css/bootstrap-icons.css" rel="stylesheet" media="screen"><link rel="stylesheet" type="text/css" href="https://jena.apache.org/sass/jena.706069210dcfe12aa0b14ab37ffa1aeb1df2a8825a259a05879553ec1a2dbb05.css" integrity="sha256-cGBpIQ3P4SqgsUqzf/oa6x3yqIJaJZoFh5VT7BotuwU=">
+    <link href="/css/bootstrap-icons.css" rel="stylesheet" media="screen"><link rel="stylesheet" type="text/css" href="https://jena.apache.org/sass/jena.2e9256ae8a47f01e6fe3302389a76b16365a1068c8f7904b39356531928b356a.css" integrity="sha256-LpJWropH8B5v4zAjiadrFjZaEGjI95BLOTVlMZKLNWo=">
     <link rel="shortcut icon" href="/images/favicon.ico" />
     
 </head>
@@ -215,10 +215,10 @@ can be used to query different graph implementations and to provide
 different query evaluation and optimization strategies for
 particular circumstances. These mechanisms are used by
 <a href="../tdb">TDB</a>.</p>
-<p>ARQ can be <a href="extension.html">extended in various ways</a> to
+<p>ARQ can be <a href="/documentation/query/extension.html">extended in various ways</a> to
 incorporate custom code into a query.
-<a href="extension.html#filter-functions">Custom filter functions</a> and
-<a href="extension.html#property-functions">property functions</a> provide ways
+<a href="/documentation/query/extension.html#filter-functions">Custom filter functions</a> and
+<a href="/documentation/query/extension.html#property-functions">property functions</a> provide ways
 to add application specific code. The
 <a href="/documentation/query/text-query.html">free text search</a> capabilities, using Apache
 Lucene, are provided via a property function. Custom filter
@@ -231,21 +231,21 @@ like RDF. There is a common implementation framework provided by
 written for a read-only data source. Basic find works well in many
 cases, and the whole Jena API will be able to use the extension.
 For higher SPARQL performance, ARQ can be extended at the
-<a href="#graph-matching-and-a-custom-stagegenerator">basic graph matching</a> or
-<a href="#opexecutor">algebra level</a>.</p>
+<a href="/documentation/query/arq-query-eval.html#graph-matching-and-a-custom-stagegenerator">basic graph matching</a> or
+<a href="/documentation/query/arq-query-eval.html#opexecutor">algebra level</a>.</p>
 <p>Applications writers who extend ARQ at the query execution level
 should be prepared to work with the source code for ARQ for
 specific details and for finding code to reuse. Some examples can be
 found <a href="https://github.com/apache/jena/tree/main/jena-examples/src/main/java/arq/examples/">arq/examples directory</a></p>
 <ul>
-<li><a href="#overview-of-arq-query-processing">Overview of ARQ Query processing</a></li>
-<li><a href="#the-main-query-engine">The Main Query Engine</a></li>
-<li><a href="#graph-matching-and-a-custom-stagegenerator">Graph matching and a custom StageGenerator</a></li>
-<li><a href="#opexecutor">OpExecutor</a></li>
-<li><a href="#quads">Quads</a></li>
-<li><a href="#mixed-graph-implementation-datasets">Mixed Graph Implementation Datasets</a></li>
-<li><a href="#custom-query-engines">Custom Query Engines</a></li>
-<li><a href="#algebra-extensions">Extend the algebra</a></li>
+<li><a href="/documentation/query/arq-query-eval.html#overview-of-arq-query-processing">Overview of ARQ Query processing</a></li>
+<li><a href="/documentation/query/arq-query-eval.html#the-main-query-engine">The Main Query Engine</a></li>
+<li><a href="/documentation/query/arq-query-eval.html#graph-matching-and-a-custom-stagegenerator">Graph matching and a custom StageGenerator</a></li>
+<li><a href="/documentation/query/arq-query-eval.html#opexecutor">OpExecutor</a></li>
+<li><a href="/documentation/query/arq-query-eval.html#quads">Quads</a></li>
+<li><a href="/documentation/query/arq-query-eval.html#mixed-graph-implementation-datasets">Mixed Graph Implementation Datasets</a></li>
+<li><a href="/documentation/query/arq-query-eval.html#custom-query-engines">Custom Query Engines</a></li>
+<li><a href="/documentation/query/arq-query-eval.html#algebra-extensions">Extend the algebra</a></li>
 </ul>
 <h2 id="overview-of-arq-query-processing">Overview of ARQ Query Processing</h2>
 <p>The sequence of actions performed by ARQ to perform a query are
@@ -256,7 +256,7 @@ parse tree to the algebra form, which is a fixed algorithm defined
 by the SPARQL standard. Extensions can modify the algebra form by
 transforming it from one algebra expression to another, including
 introducing new operators. See also the documentation on
-<a href="algebra.html">working with the SPARQL algebra in ARQ</a> including
+<a href="/documentation/query/algebra.html">working with the SPARQL algebra in ARQ</a> including
 building algebra expressions programmatically, rather than
 obtaining them from a query string.</p>
 <h3 id="parsing">Parsing</h3>
@@ -301,7 +301,7 @@ WHERE  { ?x foaf:name  ?name ;
       )
     )))
 </code></pre>
-<p>using the <a href="../notes/sse.html">SSE syntax</a> to write out
+<p>using the <a href="/documentation/notes/sse.html">SSE syntax</a> to write out
 the internal data-structure for the algebra.</p>
 <p>The <a href="http://www.sparql.org/validator.html">online SPARQL validator</a>
 at <a href="http://sparql.org/">sparql.org</a> can be used to see the algebra
@@ -336,7 +336,7 @@ other helper base class is <code>TransformBase,</code> which provides the
 identify operation (returns the node supplied) for each transform
 operation.</p>
 <p>Operations can be printed out in
-<a href="../notes/sse.html">SSE</a> syntax. The Java <code>toString</code>
+<a href="/documentation/notes/sse.html">SSE</a> syntax. The Java <code>toString</code>
 method is overridden to provide pretty printing and the static
 methods in <code>WriterOp</code> provide output to various output objects like
 <code>java.io.OutputStream</code>.</p>
@@ -545,7 +545,7 @@ WHERE
 graph pattern matching.</p>
 <p>Note: this is not the way to provide custom filter operations. See
 the documentation for
-<a href="extension.html#filter-functions">application-provided filter functions</a>.</p>
+<a href="/documentation/query/extension.html#filter-functions">application-provided filter functions</a>.</p>
 <p>Each step of evaluation in the main query engine is performed by a
 <code>OpExecutor</code> and a new one is created from a factory at each step.
 The factory is registered in the execution context. The
