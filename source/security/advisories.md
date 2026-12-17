@@ -16,6 +16,29 @@ Please refer to the individual CVE links for further details and
 mitigations.
 
 
+**CVE-2026-150738 - SHACL SERVICE check bypass in Fuseki 6.3.0**
+
+[CVE-2026-150738](https://www.cve.org/CVERecord?id=CVE-2026-150738)
+affects Jena up to version 6.3.0.
+
+
+Complex SHACL SPARQL-based targets can bypass checking and cause
+the server to make HTTP requests.
+
+Users are recommended to upgrade to version 6.4.0.
+
+
+**CVE-2026-150752 - Possible bypass of guard for admin paths**
+
+[CVE-2026-150752](https://www.cve.org/CVERecord?id=CVE-2026-150752)
+affects Jena up to version 6.3.0.
+
+`SERVICE` can bypass administration controls on the local host
+by using an encoded URL.
+
+Users are recommended to upgrade to version 6.4.0.
+
+
 **CVE-2026-124324 - SERVICE bypasses localhost-only administration controls**
 
 [CVE-2026-124324](https://www.cve.org/CVERecord?id=CVE-2026-124324)
@@ -25,6 +48,7 @@ affects Jena up to version 6.2.0.
 
 Users are recommended to upgrade to version 6.3.0 where `SERVICE`
 request reject likely-looking URLs.
+
 
 **CVE-2026-120502 - Excess memory allocation from malicious Thrift data**
 
@@ -37,6 +61,7 @@ allocation.
 Users are recommended to upgrade to version 6.3.0 where input data is
 restricted in size.
 
+
 **CVE-2026-103333 - SPARQL expressions can lead to excessive CPU or memory usage**
 
 [CVE-2026-103333](https://www.cve.org/CVERecord?id=CVE-2026-103333)
@@ -47,6 +72,7 @@ Improper input validation in SPARQL expressions can lead to excessive CPU/memory
 Users are recommended to upgrade to version 6.3.0 where resource
 controls are allowed to expression evaluation.
 
+
 **CVE-2026-97893 - SPARQL Property Path optimisation can excessive CPU usage**
 
 [CVE-2026-97893](https://www.cve.org/CVERecord?id=CVE-2026-97893)
@@ -54,6 +80,7 @@ affects Jena up to version 6.2.0.
 
 Users are recommended to upgrade to version 6.3.0 where optimisation is
 not performed on patterns with likely excessive costs.
+
 
 **CVE-2026-86155 - SHACL validation can cause SSRF SPARQL targets**
 
@@ -75,6 +102,7 @@ Web requests using SPARQL Update can escape file restrictions for graph operatio
 
 Users are recommended to upgrade to version 6.3.0.
 
+
 **CVE-2026-86154 - Possible  stack overflow in Turtle language syntax parsers**
 
 [CVE-2026-86154](https://www.cve.org/CVERecord?id=CVE-2026-86154)
@@ -84,6 +112,7 @@ Nested structures can lead to stack overflow in Turtle language syntax parsers.
 
 Users are recommended to upgrade to version 6.3.0 where stack usage is
 tracked and limited.
+
 
 **CVE-2026-61372 - Web requests using SPARQL Update can escape file restrictions**
 
@@ -107,6 +136,7 @@ refer to directories and files outside of the Fuseki server instance.
 
 This configuration file upload feature has been removed in Jena Fuseki 5.5.0.
 
+
 **CVE-2025-49656 - Administrative users can create files outside the server directory space via the admin UI**
 
 [CVE-2025-49656](https://www.cve.org/CVERecord?id=CVE-2025-49656) affects Jena
@@ -117,6 +147,7 @@ the files area of the Fuseki server.
 
 Users are recommended to upgrade to version 5.5.0 where path names are validated
 and restricted to the files area of the Fuseki server instance.
+
 
 **CVE-2023-32200 - Exposure of execution in script engine expressions**
 
@@ -134,6 +165,7 @@ for them to be called from the SPARQL query engine. This is in addition to the
 script enabling controls of Jena 4.8.0 which **MUST** also be applied.
 
 Users should upgrade to latest Jena 4.x [release](../download/) available.
+
 
 **CVE-2023-22665 - Exposure of arbitrary execution in script engine expressions**
 
@@ -154,7 +186,9 @@ engine.
 
 Users should upgrade to latest Jena 4.x [release](../download/) available.
 
+
 **CVE-2022-45136 - JDBC Serialisation in Apache Jena SDB**
+
 
 [CVE-2022-45136](https://www.cve.org/CVERecord?id=CVE-2022-45136) affects all
 versions of [Jena SDB](../documentation/archive/sdb/) up to and including the
@@ -166,6 +200,7 @@ alternatives.
 
 Apache Jena would like to thank Crilwa & LaNyer640 for reporting this issue
 
+
 **CVE-2022-28890 - Processing External DTD**
 
 [CVE-2022-28890](https://www.cve.org/CVERecord?id=CVE-2022-28890) affects the
@@ -176,12 +211,14 @@ Users should upgrade to latest Jena 4.x [release](../download/) available.
 Apache Jena would like to thank Feras Daragma, Avishag Shapira & Amit Laish (GE
 Digital, Cyber Security Lab) for their report.
 
+
 **CVE-2021-39239 - XML External Entity (XXE) Vulnerability**
 
 [CVE-2021-39239](https://www.cve.org/CVERecord?id=CVE-2021-39239) affects XML
 parsing up to and including the Jena `4.1.0` release.
 
 Users should upgrade to latest Jena 4.x [release](../download/) available.
+
 
 **CVE-2021-33192 - Display information UI XSS in Apache Jena Fuseki**
 
